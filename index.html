@@ -1,0 +1,1039 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Audra Agent — quiet AI tide intelligence for Robinhood Chain. Live Pons launch readings, token intel and a transparent clarity score. $AUDRA live on Montra · Elysium.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23F7E7B8'/%3E%3Cstop offset='.55' stop-color='%23C6A15B'/%3E%3Cstop offset='1' stop-color='%238A6D35'/%3E%3C/linearGradient%3E%3ClinearGradient id='t' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23B8F1E6'/%3E%3Cstop offset='.55' stop-color='%233EC6B8'/%3E%3Cstop offset='1' stop-color='%23177E8C'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='15' fill='%2307101F'/%3E%3Cellipse cx='32' cy='37' rx='27' ry='10' transform='rotate(-16 32 37)' fill='none' stroke='url(%23t)' stroke-width='1.7' stroke-dasharray='3 5' opacity='.8'/%3E%3Cpath d='M32 14 L16 53 L23.5 53 L32 33 Z' fill='url(%23g)'/%3E%3Cpath d='M32 14 L48 53 L40.5 53 L32 33 Z' fill='url(%23t)'/%3E%3Cpath d='M20 43 Q26 37.5 32 43 T44 43' fill='none' stroke='%23FFFFFF' stroke-width='3.4' stroke-linecap='round'/%3E%3Cpath d='M32 2.5 L34.3 7.7 L39.5 10 L34.3 12.3 L32 17.5 L29.7 12.3 L24.5 10 L29.7 7.7 Z' fill='%23F7E7B8'/%3E%3C/svg%3E">
+<title>Audra Agent — AI Tide Intelligence for Robinhood Chain</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Outfit:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f6f7; --paper:#ffffff; --ink:#0c1322; --ink2:#131e36;
+  --muted:#525d70; --faint:#7c8698;
+  --line:#e1e5eb; --line2:#eef0f3;
+  --gold:#8a6d35; --gold2:#c6a15b; --gold-soft:#f3ecdd;
+  --sapphire:#2451c6; --up:#14714a; --down:#b42318;
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Outfit,system-ui,sans-serif;overflow-x:hidden;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));-webkit-font-smoothing:antialiased}
+::selection{background:var(--gold2);color:var(--ink)}
+a{color:inherit}
+button,input{font:inherit}
+button{min-height:44px;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+em.accent{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:600;text-transform:none;letter-spacing:0;color:var(--gold)}
+
+/* slim live strip */
+.tickerbar{background:var(--ink);color:#cfd6e4;overflow:hidden}
+.ticker{display:flex;width:max-content;animation:tick 60s linear infinite;padding:8px 0;
+  font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.04em}
+.tickerbar:hover .ticker{animation-play-state:paused}
+.ticker span{padding:0 20px;white-space:nowrap}
+.ticker .dot{color:var(--gold2);padding:0}
+@keyframes tick{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.ticker{animation:none}html{scroll-behavior:auto}}
+
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(245,246,247,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);transition:box-shadow .3s}
+header.scrolled{box-shadow:0 10px 34px rgba(12,19,34,.08)}
+.nav{display:flex;align-items:center;gap:18px;padding:14px 0}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;min-height:44px}
+.brand svg{width:40px;height:40px;flex:none}
+.brand b{font-family:Marcellus,serif;font-weight:400;letter-spacing:.26em;font-size:18px}
+.brand small{display:block;font-family:"IBM Plex Mono",monospace;font-size:8.5px;letter-spacing:.34em;color:var(--gold);margin-top:2px}
+.navlinks{display:flex;gap:2px;margin-left:auto}
+.navlinks a{text-decoration:none;color:var(--muted);font-weight:500;font-size:14.5px;padding:12px 13px;border-radius:999px}
+.navlinks a:hover{color:var(--ink);background:var(--line2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:999px;border:1px solid var(--ink);
+  background:var(--ink);color:#f7f8fa;font-weight:600;padding:13px 26px;text-decoration:none;font-size:15px;
+  transition:background .2s,border-color .2s,transform .2s}
+.btn:hover{background:var(--gold);border-color:var(--gold);transform:translateY(-1px)}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:#c9d0dc}
+.btn.ghost:hover{border-color:var(--gold);color:var(--gold);background:transparent}
+.btn.gold{background:var(--gold2);border-color:var(--gold2);color:var(--ink)}
+.btn.gold:hover{background:#d8b678;border-color:#d8b678}
+#walletBtn{margin-left:8px;padding:11px 20px;font-size:14px}
+.burger{display:none;margin-left:auto;width:46px;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-size:19px}
+.mobilemenu{display:none;padding:6px 0 18px}
+.mobilemenu.open{display:block}
+.mobilemenu a{display:block;padding:14px 6px;text-decoration:none;font-weight:600;font-size:17px;border-bottom:1px solid var(--line2)}
+.mobilemenu .btn{width:100%;margin-top:14px}
+
+/* hero — editorial, lots of air */
+.hero{padding:88px 0 72px;border-bottom:1px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);background:var(--paper);
+  color:var(--muted);border-radius:999px;padding:8px 16px;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.08em}
+.pulse{width:7px;height:7px;border-radius:50%;background:var(--up);flex:none;animation:pulse 2.4s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(20,113,74,.35)}70%{box-shadow:0 0 0 8px rgba(20,113,74,0)}100%{box-shadow:0 0 0 0 rgba(20,113,74,0)}}
+@media(prefers-reduced-motion:reduce){.pulse{animation:none}}
+h1{font-family:Marcellus,serif;font-weight:400;font-size:clamp(42px,6vw,76px);line-height:1.08;letter-spacing:.01em;margin:28px 0 22px;text-wrap:balance}
+h1 em.accent{font-size:1.12em}
+.lede{color:var(--muted);font-size:clamp(16.5px,2vw,19px);line-height:1.7;max-width:560px;margin:0 0 34px;font-weight:400}
+.lede b{color:var(--ink);font-weight:600}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap}
+.hero-trust{margin-top:30px;font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.1em;color:var(--faint);
+  display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.hero-trust i{width:4px;height:4px;border-radius:50%;background:var(--gold2);flex:none}
+.orb-wrap{display:grid;place-items:center}
+.orb{width:min(400px,84vw);aspect-ratio:1}
+.orb .spin{transform-origin:200px 200px;animation:spinSlow 90s linear infinite}
+@keyframes spinSlow{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.orb .spin{animation:none}}
+.orb-cap{margin-top:18px;font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.3em;color:var(--faint);text-align:center}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:72px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stat{padding:22px 22px 22px 0}
+.stat + .stat{border-left:1px solid var(--line);padding-left:22px}
+.stat .k{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.22em;color:var(--faint)}
+.stat .v{font-family:Marcellus,serif;font-size:clamp(24px,3vw,34px);margin-top:8px}
+.stat .s{color:var(--muted);font-size:13px;margin-top:4px}
+
+/* sections */
+section{padding:88px 0}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:40px}
+.sec-label{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.3em;color:var(--gold);margin-bottom:14px}
+h2{font-family:Marcellus,serif;font-weight:400;font-size:clamp(32px,4.6vw,52px);line-height:1.12;margin:0;text-wrap:balance}
+h2 em.accent{font-size:1.12em}
+.sec-sub{color:var(--muted);line-height:1.7;max-width:600px;margin:16px 0 0;font-size:16px}
+.live-note{font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--faint);display:flex;align-items:center;gap:8px;padding-bottom:6px}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+
+/* tide feed cards */
+.feed{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:24px;
+  box-shadow:0 1px 3px rgba(12,19,34,.04);transition:border-color .2s,transform .2s,box-shadow .2s}
+.card:hover{border-color:#d8c49a;transform:translateY(-2px);box-shadow:0 16px 40px rgba(12,19,34,.07)}
+.card-top{display:flex;align-items:center;gap:12px}
+.avatar{width:44px;height:44px;flex:none;border-radius:50%;display:grid;place-items:center;
+  font-family:Marcellus,serif;font-size:15px;background:var(--ink);color:var(--gold2)}
+.card h3{margin:0;font-size:17px;font-weight:600;word-break:break-word}
+.card .pair{color:var(--faint);font-family:"IBM Plex Mono",monospace;font-size:10.5px;margin-top:3px}
+.badge{margin-left:auto;flex:none;font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.16em;
+  color:var(--gold);border:1px solid #e3d3ae;background:var(--gold-soft);border-radius:999px;padding:5px 10px}
+.badge.alt{color:var(--sapphire);border-color:#c9d6f5;background:#eef2fd}
+.score-row{display:flex;align-items:center;gap:16px;margin:22px 0 4px}
+.ring{position:relative;width:64px;height:64px;flex:none}
+.ring svg{transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-family:Marcellus,serif;font-weight:400;font-size:18px}
+.score-lab{font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.2em;color:var(--faint)}
+.verdict{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:600;font-size:21px;margin-top:2px;color:var(--ink)}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;margin:16px 0;padding:16px 0;border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
+.metrics div .k{font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.18em;color:var(--faint)}
+.metrics div .v{font-weight:600;font-size:15px;margin-top:3px}
+.up{color:var(--up)} .down{color:var(--down)}
+.reasons{margin:0;padding:0;list-style:none;color:var(--muted);font-size:13.5px;line-height:1.6}
+.reasons li{padding-left:16px;position:relative;margin-top:6px}
+.reasons li::before{content:"—";position:absolute;left:0;color:var(--gold2)}
+.card-links{display:flex;gap:10px;margin-top:18px}
+.card-links a{flex:1;text-align:center;text-decoration:none;font-weight:600;font-size:13.5px;padding:12px 8px;border-radius:999px;
+  border:1px solid var(--line);color:var(--ink)}
+.card-links a:hover{border-color:var(--gold);color:var(--gold)}
+.state{border:1px dashed #ccd3df;border-radius:var(--radius);padding:36px 24px;text-align:center;color:var(--muted);line-height:1.7;background:var(--paper)}
+.state b{color:var(--ink)}
+.skel{border-radius:var(--radius);border:1px solid var(--line);min-height:300px;background:linear-gradient(110deg,#eceef1 30%,#f8f9fa 50%,#eceef1 70%);background-size:220% 100%;animation:shim 1.5s infinite}
+@keyframes shim{to{background-position:-220% 0}}
+@media(prefers-reduced-motion:reduce){.skel{animation:none}}
+
+/* consult — the one dark room */
+.consult{padding-top:0}
+.console{background:var(--ink);color:#e8ecf4;border-radius:26px;padding:40px;box-shadow:0 34px 80px rgba(12,19,34,.22)}
+.console .sec-label{color:var(--gold2)}
+.console h2{color:#f7f8fa}
+.console .sec-sub{color:#a9b3c6}
+.console-bar{display:flex;gap:7px;align-items:center;margin-bottom:26px}
+.console-bar i{width:10px;height:10px;border-radius:50%;background:#2a3654}
+.console-bar i:first-child{background:var(--gold2)}
+.console-title{margin-left:8px;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.12em;color:#7c8698}
+.ask-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}
+.ask-row input{flex:1 1 280px;min-height:56px;border-radius:999px;border:1px solid #33415f;background:rgba(255,255,255,.05);color:#f7f8fa;
+  padding:0 24px;font-family:"IBM Plex Mono",monospace;font-size:14px;outline:none}
+.ask-row input::placeholder{color:#7c8698}
+.ask-row input:focus{border-color:var(--gold2);box-shadow:0 0 0 3px rgba(198,161,91,.22)}
+.ask-row .btn{min-height:56px}
+.hint{color:#8b96ab;font-size:13px;margin:14px 4px 0;line-height:1.65}
+.steps{display:none;margin-top:26px;border-top:1px solid #263350;padding-top:20px}
+.steps.show{display:block}
+.step{display:flex;gap:12px;align-items:flex-start;padding:8px 0;color:#8b96ab;font-size:14.5px;line-height:1.55}
+.step .n{flex:none;width:26px;height:26px;border-radius:50%;border:1px solid #3a4a6e;color:var(--gold2);display:grid;place-items:center;
+  font-family:"IBM Plex Mono",monospace;font-size:11px;margin-top:1px}
+.step.done{color:#e8ecf4} .step.done .n{background:var(--gold2);color:var(--ink);border-color:var(--gold2)}
+.result{display:none;margin-top:22px}
+.result.show{display:block}
+.result-grid{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;border:1px solid #263350;border-radius:20px;padding:28px;background:rgba(255,255,255,.03)}
+.big-ring{position:relative;width:128px;height:128px}
+.big-ring svg{transform:rotate(-90deg)}
+.big-ring b{position:absolute;inset:0;display:grid;place-items:center;font-family:Marcellus,serif;font-weight:400;font-size:36px}
+.result h3{margin:0 0 4px;font-size:26px;font-family:Marcellus,serif;font-weight:400}
+.result .addr{font-family:"IBM Plex Mono",monospace;font-size:11px;color:#7c8698;word-break:break-all;line-height:1.7}
+.console .metrics{border-color:#263350}
+.console .metrics div .k{color:#7c8698}
+.console .reasons{color:#a9b3c6}
+.console .card-links a{border-color:#3a4a6e;color:#e8ecf4}
+.console .card-links a:hover{border-color:var(--gold2);color:var(--gold2)}
+.console .state{background:rgba(255,255,255,.03);border-color:#3a4a6e;color:#a9b3c6}
+.console .state b{color:#f7f8fa}
+.result .metrics{border-bottom:none;padding-bottom:0;margin-bottom:0;grid-template-columns:repeat(3,1fr)}
+.up-l{color:#5ec492} .down-l{color:#ef8f86}
+
+/* currents table */
+.rows{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:0 1px 3px rgba(12,19,34,.04)}
+.row{display:grid;grid-template-columns:44px 1.5fr 1fr 1fr 1fr .8fr 92px;gap:12px;align-items:center;padding:17px 22px;border-bottom:1px solid var(--line2)}
+.row:last-child{border-bottom:none}
+.row.head{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.18em;color:var(--faint);background:#fafbfc}
+.row:not(.head):hover{background:#fbfaf7}
+.row .rank{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:600;font-size:19px;color:var(--gold)}
+.row .tok{font-weight:600;display:flex;align-items:center;gap:11px;min-width:0}
+.row .tok span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .tok small{display:block;color:var(--faint);font-family:"IBM Plex Mono",monospace;font-size:10px;font-weight:400;margin-top:2px}
+.mini-av{width:34px;height:34px;flex:none;border-radius:50%;display:grid;place-items:center;font-family:Marcellus,serif;font-size:11px;background:var(--ink);color:var(--gold2)}
+.row .num{font-weight:500;font-size:14.5px}
+.row a.view{text-align:center;text-decoration:none;font-weight:600;font-size:13px;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:10px 6px;min-height:40px;display:grid;place-items:center}
+.row a.view:hover{border-color:var(--gold);color:var(--gold)}
+
+/* method */
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line)}
+.how-card{padding:36px 34px 8px 0}
+.how-card + .how-card{border-left:1px solid var(--line);padding-left:34px}
+.how-card .num{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:600;font-size:30px;color:var(--gold2)}
+.how-card h3{font-family:Marcellus,serif;font-weight:400;margin:14px 0 12px;font-size:24px}
+.how-card p{color:var(--muted);line-height:1.75;margin:0;font-size:15px}
+
+/* token — dark finale */
+.token-sec{background:var(--ink);color:#e8ecf4}
+.token-sec .sec-label{color:var(--gold2)}
+.token-sec h2{color:#f7f8fa}
+.token-sec .sec-sub{color:#a9b3c6}
+.token-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.pill.dark{background:rgba(255,255,255,.05);border-color:#33415f;color:#cfd6e4}
+.coin{width:min(290px,70vw);aspect-ratio:1;margin:0 auto;display:block}
+.coin-cap{text-align:center;font-family:"IBM Plex Mono",monospace;color:var(--gold2);font-size:12px;letter-spacing:.3em;margin-top:22px}
+.coin-sub{text-align:center;font-family:"IBM Plex Mono",monospace;color:#7c8698;font-size:10.5px;letter-spacing:.08em;line-height:2;margin-top:8px}
+.utility{list-style:none;margin:28px 0 0;padding:0}
+.utility li{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid #263350;color:#a9b3c6;line-height:1.65;font-size:15px}
+.utility li b{color:#f7f8fa;font-weight:600}
+.utility .tick{color:var(--gold2);flex:none}
+.warn{border:1px solid rgba(239,143,134,.4);background:rgba(180,35,24,.12);border-radius:16px;padding:17px 19px;color:#f3c6c1;line-height:1.7;font-size:14.5px;margin-top:26px}
+.warn b{color:#fff}
+
+/* faq + footer */
+.faq{max-width:820px}
+details{border:1px solid var(--line);border-radius:16px;margin-bottom:11px;background:var(--paper);transition:border-color .2s}
+details:hover,details[open]{border-color:#d8c49a}
+summary{cursor:pointer;font-weight:600;padding:20px 22px;min-height:58px;display:flex;align-items:center;justify-content:space-between;gap:14px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--gold);font-family:Marcellus,serif;font-size:22px;flex:none;transition:transform .3s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:0;padding:0 22px 22px;color:var(--muted);line-height:1.75;font-size:15px}
+footer{border-top:1px solid var(--line);padding:52px 0 calc(44px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.foot{display:flex;gap:28px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.foot p{color:var(--faint);font-size:13.5px;line-height:1.75;max-width:500px;margin:16px 0 0}
+.foot-links{display:flex;gap:8px;flex-wrap:wrap}
+.foot-links a{text-decoration:none;color:var(--muted);font-weight:500;font-size:14px;padding:12px 16px;border:1px solid var(--line);border-radius:999px;background:var(--paper)}
+.foot-links a:hover{color:var(--gold);border-color:#d8c49a}
+.ca-pill{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:18px;border:1px solid rgba(198,161,91,.45);background:rgba(198,161,91,.09);border-radius:999px;padding:7px 8px 7px 18px;backdrop-filter:blur(12px);max-width:100%}
+.ca-pill .ca-lab{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.22em;color:#d8b678}
+.ca-pill code{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:#f2f5fa;word-break:break-all}
+.ca-copy{min-height:40px;border:1px solid rgba(236,210,155,.7);background:linear-gradient(135deg,#ecd29b,#c6a15b);color:#131a2a;font-weight:700;font-size:13px;border-radius:999px;padding:9px 18px}
+.ca-copy:hover{filter:brightness(1.07)}
+.token-sec .ca-pill{margin-top:26px}
+@media(max-width:720px){.ca-pill{border-radius:20px;padding:14px}.ca-pill code{font-size:11px}}
+.toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,80px);
+  background:var(--ink);color:#f7f8fa;border:1px solid var(--gold2);font-weight:500;border-radius:999px;padding:13px 24px;z-index:80;
+  transition:transform .3s;max-width:92vw;text-align:center;font-size:14px;box-shadow:0 18px 44px rgba(12,19,34,.3)}
+.toast.show{transform:translate(-50%,0)}
+
+@media(max-width:960px){
+  .feed{grid-template-columns:1fr 1fr}
+  .hero-grid{grid-template-columns:1fr;gap:44px}
+  .token-grid{grid-template-columns:1fr;gap:44px}
+  .how{grid-template-columns:1fr}
+  .how-card{padding:28px 0 4px}
+  .how-card + .how-card{border-left:none;border-top:1px solid var(--line);padding-left:0}
+  .row{grid-template-columns:34px 1.4fr 1fr 1fr 84px}
+  .row .hide-m{display:none}
+}
+@media(max-width:720px){
+  .navlinks,#walletBtn{display:none}.burger{display:block}
+  .wrap{padding:0 18px}
+  .hero{padding:56px 0 52px}
+  section{padding:60px 0}
+  .stats{grid-template-columns:1fr 1fr;margin-top:52px}
+  .stat{padding:18px 14px 18px 0}
+  .stat + .stat{padding-left:14px}
+  .stat:nth-child(3){border-left:none;padding-left:0}
+  .stat:nth-child(n+3){border-top:1px solid var(--line)}
+  .feed{grid-template-columns:1fr}
+  .console{padding:26px 20px;border-radius:22px}
+  .result-grid{grid-template-columns:1fr;justify-items:center;text-align:center;padding:24px 18px}
+  .result .metrics{grid-template-columns:1fr 1fr;text-align:left}
+  .row{grid-template-columns:26px 1.35fr 1fr 76px;padding:15px 16px}
+  .row .hide-s{display:none}
+  .cta-row .btn{flex:1;white-space:nowrap;font-size:14px;padding:13px 14px}
+  .pill{font-size:10px}
+  .orb{width:min(300px,80vw)}
+}
+
+/* ===== Audra cinematic tide upgrade ===== */
+:root{--bg:#050914;--paper:rgba(255,255,255,.04);--muted:#a9b6ca;--faint:#7e8da6;
+--line:rgba(198,161,91,.20);--line2:rgba(255,255,255,.08);--gold:#c6a15b;--gold-soft:rgba(198,161,91,.13);
+--sapphire:#7fd1c8;--up:#5ec492;--down:#ef8f86}
+html{background:#050914}
+body{color:#edf1f8;background:
+ radial-gradient(1100px 620px at 85% -10%,rgba(38,166,154,.16),transparent 60%),
+ radial-gradient(900px 560px at -10% 22%,rgba(36,81,198,.16),transparent 60%),
+ radial-gradient(1000px 700px at 50% 115%,rgba(198,161,91,.10),transparent 62%),
+ linear-gradient(180deg,#050914 0%,#07101f 42%,#050914 100%)}
+::selection{background:#c6a15b;color:#0c1322}
+::-webkit-scrollbar{width:10px}::-webkit-scrollbar-track{background:#050914}
+::-webkit-scrollbar-thumb{background:#263350;border-radius:99px;border:2px solid #050914}
+em.accent{background:linear-gradient(92deg,#f0d9a0,#c6a15b 55%,#8fd8cf);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tickerbar{background:rgba(3,6,13,.92);border-bottom:1px solid rgba(198,161,91,.22);color:#a9b6ca}
+header{background:rgba(5,9,20,.72);border-bottom:1px solid rgba(255,255,255,.07);backdrop-filter:blur(18px) saturate(1.4)}
+header.scrolled{box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.brand b{color:#f7f8fa}.brand svg{filter:drop-shadow(0 6px 18px rgba(198,161,91,.35))}
+.navlinks a{color:#a9b6ca;position:relative}
+.navlinks a:hover{color:#fff;background:rgba(255,255,255,.06)}
+.btn{background:linear-gradient(135deg,#ecd29b,#c6a15b 58%,#a97f3d);border-color:rgba(236,210,155,.7);color:#131a2a;
+ box-shadow:0 12px 34px rgba(198,161,91,.28),inset 0 1px 0 rgba(255,255,255,.55);position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.45) 50%,transparent 65%);transform:translateX(-120%);transition:transform .65s ease}
+.btn:hover{background:linear-gradient(135deg,#f4dfae,#d8b678 58%,#b98e45);border-color:#ecd29b;transform:translateY(-2px);box-shadow:0 18px 44px rgba(198,161,91,.38)}
+.btn:hover::after{transform:translateX(120%)}
+.btn.ghost{background:rgba(255,255,255,.045);color:#edf1f8;border-color:rgba(255,255,255,.20);box-shadow:none;backdrop-filter:blur(10px)}
+.btn.ghost:hover{border-color:rgba(198,161,91,.75);color:#ecd29b;background:rgba(198,161,91,.08)}
+.burger{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.16);color:#fff;backdrop-filter:blur(10px)}
+.mobilemenu a{color:#edf1f8;border-bottom-color:rgba(255,255,255,.08)}
+/* hero */
+.hero{position:relative;overflow:hidden;isolation:isolate;padding:104px 0 118px;border-bottom:1px solid rgba(198,161,91,.16);
+ background:radial-gradient(820px 520px at 78% 18%,rgba(38,166,154,.20),transparent 62%),
+ radial-gradient(760px 520px at 12% 8%,rgba(198,161,91,.14),transparent 60%),
+ linear-gradient(180deg,rgba(10,20,40,.55),rgba(5,9,20,.15) 62%,rgba(5,9,20,.72))}
+.hero::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.5;
+ background:radial-gradient(rgba(255,255,255,.20) 1px,transparent 1.4px);background-size:92px 92px;
+ -webkit-mask-image:radial-gradient(760px 480px at 72% 30%,#000,transparent 72%);mask-image:radial-gradient(760px 480px at 72% 30%,#000,transparent 72%)}
+.hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.055;mix-blend-mode:overlay;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
+.hero-wrap{position:relative;z-index:2}
+.aurora{position:absolute;border-radius:50%;filter:blur(70px);z-index:0;pointer-events:none}
+.aurora.a1{width:520px;height:520px;right:-120px;top:-170px;background:radial-gradient(circle,rgba(38,190,175,.42),transparent 68%);animation:drift 16s ease-in-out infinite alternate}
+.aurora.a2{width:460px;height:460px;left:-170px;bottom:-60px;background:radial-gradient(circle,rgba(198,161,91,.34),transparent 68%);animation:drift 20s ease-in-out infinite alternate-reverse}
+@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(-56px,42px) scale(1.12)}}
+.hero-waves{position:absolute;left:0;right:0;bottom:-4px;height:168px;z-index:1;pointer-events:none;overflow:hidden;
+ -webkit-mask-image:linear-gradient(180deg,transparent,#000 34%);mask-image:linear-gradient(180deg,transparent,#000 34%)}
+.wave{position:absolute;left:0;bottom:0;width:200%;height:100%}
+.wave.w1{animation:waveSlide 13s linear infinite}
+.wave.w2{animation:waveSlide 23s linear infinite reverse;bottom:14px}
+.wave.w3{animation:waveSlide 34s linear infinite;bottom:30px}
+@keyframes waveSlide{to{transform:translateX(-50%)}}
+.pill{background:rgba(255,255,255,.055);border-color:rgba(198,161,91,.34);color:#cfd8e8;backdrop-filter:blur(12px);box-shadow:0 10px 30px rgba(0,0,0,.25)}
+h1{font-size:clamp(50px,7.2vw,92px);line-height:1.02;color:#f7f9fc;text-shadow:0 22px 60px rgba(0,0,0,.45)}
+.lede{color:#a9b6ca}.lede b{color:#fff}
+.hero-trust{color:#7e8da6}
+.orb{filter:drop-shadow(0 34px 70px rgba(38,166,154,.28)) drop-shadow(0 12px 34px rgba(198,161,91,.22));animation:floaty 7s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-13px)}}
+.orb-cap{color:#8fa0ba}
+.stats{margin-top:80px;border:1px solid rgba(198,161,91,.22);border-radius:22px;padding:8px 26px;
+ background:linear-gradient(150deg,rgba(255,255,255,.075),rgba(255,255,255,.025));backdrop-filter:blur(16px);
+ box-shadow:0 30px 70px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.09)}
+.stat + .stat{border-left-color:rgba(255,255,255,.09)}
+.stat .v{color:#fff}.stat .s{color:#93a2ba}.stat .k{color:#c6a15b}
+/* sections + glass */
+section{position:relative}
+.sec-label{display:flex;align-items:center;gap:12px;color:#d8b678}
+.sec-label::before{content:"";width:30px;height:1px;background:linear-gradient(90deg,transparent,#c6a15b);flex:none}
+.console .sec-label,.token-sec .sec-label{color:#d8b678}
+h2{color:#f7f9fc;font-size:clamp(36px,5vw,58px)}
+.sec-sub{color:#a9b6ca}
+.card{position:relative;overflow:hidden;color:#edf1f8;border-color:rgba(255,255,255,.10);
+ background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.022) 58%,rgba(38,166,154,.05));
+ backdrop-filter:blur(14px);box-shadow:0 22px 55px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.08)}
+.card::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.10) 48%,transparent 62%);transform:translateX(-130%);transition:transform .8s ease;pointer-events:none}
+.card:hover{border-color:rgba(198,161,91,.55);transform:translateY(-5px);box-shadow:0 34px 76px rgba(0,0,0,.48),0 0 0 1px rgba(198,161,91,.10),0 18px 50px rgba(38,166,154,.12)}
+.card:hover::before{transform:translateX(130%)}
+.avatar,.mini-av{background:linear-gradient(140deg,#1b2742,#0c1322);border:1px solid rgba(198,161,91,.45);color:#ecd29b;box-shadow:0 10px 26px rgba(0,0,0,.35)}
+.card .pair{color:#7e8da6}.verdict{color:#fff}.ring b{color:#fff}
+.badge{border-color:rgba(198,161,91,.45)}
+.badge.alt{color:#8fd8cf;border-color:rgba(127,209,200,.4);background:rgba(38,166,154,.12)}
+.metrics div .v{color:#fff}.reasons{color:#a9b6ca}
+.card-links a{border-color:rgba(255,255,255,.16);color:#edf1f8;background:rgba(255,255,255,.03);transition:border-color .2s,color .2s,background .2s,transform .2s}
+.card-links a:hover{border-color:rgba(198,161,91,.7);color:#ecd29b;background:rgba(198,161,91,.08);transform:translateY(-1px)}
+.state{background:rgba(255,255,255,.035);border-color:rgba(198,161,91,.32);color:#a9b6ca;backdrop-filter:blur(10px)}
+.state b{color:#fff}
+.skel{border-color:rgba(255,255,255,.09);background:linear-gradient(110deg,rgba(255,255,255,.045) 30%,rgba(255,255,255,.11) 50%,rgba(255,255,255,.045) 70%);background-size:220% 100%}
+/* console */
+.console{border:1px solid rgba(198,161,91,.30);position:relative;overflow:hidden;
+ background:radial-gradient(720px 420px at 88% -10%,rgba(38,166,154,.24),transparent 62%),
+ radial-gradient(620px 420px at 0% 110%,rgba(198,161,91,.16),transparent 60%),
+ linear-gradient(155deg,#101b33,#08101f 62%,#050914);
+ box-shadow:0 44px 110px rgba(0,0,0,.55),0 0 80px rgba(38,166,154,.08),inset 0 1px 0 rgba(255,255,255,.09)}
+.ask-row input{background:rgba(3,6,13,.55);border-color:rgba(255,255,255,.18);backdrop-filter:blur(8px)}
+.ask-row input:focus{border-color:#c6a15b;box-shadow:0 0 0 4px rgba(198,161,91,.18),0 0 34px rgba(198,161,91,.14)}
+/* currents */
+.rows{background:linear-gradient(160deg,rgba(255,255,255,.065),rgba(255,255,255,.02));border-color:rgba(255,255,255,.10);
+ backdrop-filter:blur(14px);box-shadow:0 28px 68px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.07)}
+.row{border-bottom-color:rgba(255,255,255,.07);color:#edf1f8;transition:background .2s}
+.row.head{background:rgba(255,255,255,.035);color:#8fa0ba}
+.row:not(.head):hover{background:rgba(198,161,91,.065)}
+.row .tok small{color:#7e8da6}
+.row a.view{border-color:rgba(255,255,255,.16);color:#edf1f8;background:rgba(255,255,255,.03)}
+.row a.view:hover{border-color:rgba(198,161,91,.7);color:#ecd29b}
+/* method */
+.how{border-top-color:rgba(198,161,91,.24)}
+.how-card + .how-card{border-left-color:rgba(255,255,255,.09)}
+.how-card h3{color:#fff}.how-card p{color:#a9b6ca}
+.how-card .num{text-shadow:0 10px 30px rgba(198,161,91,.35)}
+/* token finale */
+.token-sec{overflow:hidden;background:radial-gradient(860px 540px at 82% 8%,rgba(38,166,154,.22),transparent 62%),
+ radial-gradient(760px 520px at 8% 96%,rgba(198,161,91,.18),transparent 60%),
+ linear-gradient(180deg,#08101f,#04070f);border-top:1px solid rgba(198,161,91,.20);border-bottom:1px solid rgba(198,161,91,.20)}
+.coin{filter:drop-shadow(0 36px 74px rgba(198,161,91,.30));animation:floaty 8s ease-in-out infinite}
+.utility li{border-bottom-color:rgba(255,255,255,.09)}
+/* faq + footer */
+details{background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border-color:rgba(255,255,255,.10);backdrop-filter:blur(12px)}
+details:hover,details[open]{border-color:rgba(198,161,91,.5)}
+summary{color:#f2f5fa}details p{color:#a9b6ca}
+footer{border-top-color:rgba(255,255,255,.08);background:rgba(3,6,13,.55)}
+.foot p{color:#7e8da6}
+.foot-links a{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.13);color:#a9b6ca}
+.foot-links a:hover{color:#ecd29b;border-color:rgba(198,161,91,.55)}
+.toast{background:#101b33;border-color:rgba(198,161,91,.65);box-shadow:0 24px 60px rgba(0,0,0,.55)}
+@media(max-width:720px){
+ .hero{padding:62px 0 92px}
+ .hero-waves{height:112px}
+ .aurora.a1{width:320px;height:320px;right:-150px}
+ .aurora.a2{width:300px;height:300px;left:-160px}
+ h1{font-size:clamp(44px,13vw,58px)}
+ .stats{padding:4px 18px;margin-top:56px}
+ .stat:nth-child(n+3){border-top-color:rgba(255,255,255,.09)}
+ .how-card + .how-card{border-top-color:rgba(255,255,255,.09)}
+}
+@media(prefers-reduced-motion:reduce){
+ .wave,.aurora,.orb,.coin{animation:none}
+ .btn::after,.card::before{display:none}
+}
+
+
+/* ===== Audra premium emblem ===== */
+.brand{gap:13px}
+.brand svg{width:46px;height:46px;overflow:visible;transition:transform .45s cubic-bezier(.2,.8,.2,1),filter .45s;
+ filter:drop-shadow(0 8px 20px rgba(198,161,91,.38)) drop-shadow(0 4px 14px rgba(62,198,184,.30))}
+.brand:hover svg{transform:translateY(-2px) rotate(-3deg) scale(1.06);
+ filter:drop-shadow(0 12px 26px rgba(198,161,91,.55)) drop-shadow(0 6px 18px rgba(62,198,184,.45))}
+.brand b{font-size:19px;letter-spacing:.30em;
+ background:linear-gradient(92deg,#FFFFFF 10%,#F0D9A0 52%,#C6A15B 78%,#8FD8CF 115%);
+ -webkit-background-clip:text;background-clip:text;color:transparent}
+.brand small{color:#8fd8cf;letter-spacing:.38em}
+footer .brand svg{width:50px;height:50px}
+@media(prefers-reduced-motion:reduce){.brand svg{transition:none}.brand:hover svg{transform:none}}
+</style>
+</head>
+<body>
+
+<!-- Audra emblem: split gold/teal apex A, north star, double tide wave, orbit ring — no background box -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="aevGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F7E7B8"/><stop offset=".45" stop-color="#D8B678"/>
+      <stop offset=".72" stop-color="#C6A15B"/><stop offset="1" stop-color="#8A6D35"/>
+    </linearGradient>
+    <linearGradient id="aevTeal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#B8F1E6"/><stop offset=".55" stop-color="#3EC6B8"/>
+      <stop offset="1" stop-color="#177E8C"/>
+    </linearGradient>
+    <linearGradient id="aevPearl" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#D9E6F5"/>
+    </linearGradient>
+    <radialGradient id="aevGlow" cx=".5" cy=".46" r=".55">
+      <stop offset="0" stop-color="#3EC6B8" stop-opacity=".26"/>
+      <stop offset=".55" stop-color="#C6A15B" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#C6A15B" stop-opacity="0"/>
+    </radialGradient>
+    <symbol id="aev-logo" viewBox="0 0 64 64">
+      <circle cx="32" cy="33" r="27" fill="url(#aevGlow)"/>
+      <ellipse cx="32" cy="37" rx="28" ry="10.5" transform="rotate(-16 32 37)" fill="none" stroke="url(#aevTeal)" stroke-width="1.6" stroke-dasharray="3 5" stroke-linecap="round" opacity=".75"/>
+      <path d="M32 13.5 L15.5 52.5 Q15 55 17.6 55 L23.2 55 L32 32.5 Z" fill="url(#aevGold)"/>
+      <path d="M32 13.5 L48.5 52.5 Q49 55 46.4 55 L40.8 55 L32 32.5 Z" fill="url(#aevTeal)"/>
+      <path d="M32 13.5 L32 32.5" stroke="#FFFFFF" stroke-width="1.3" opacity=".55" stroke-linecap="round"/>
+      <path d="M19.5 42.8 Q25.7 37.2 32 42.8 T44.5 42.8" fill="none" stroke="url(#aevPearl)" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M23.5 49.2 Q27.7 45.6 32 49.2 T40.5 49.2" fill="none" stroke="url(#aevGold)" stroke-width="2.1" stroke-linecap="round" opacity=".95"/>
+      <path d="M8.5 47 Q32 60.5 55.5 33.5" fill="none" stroke="url(#aevGold)" stroke-width="1.9" stroke-linecap="round" opacity=".85"/>
+      <circle cx="55.5" cy="33.5" r="2.5" fill="url(#aevGold)"/>
+      <circle cx="11.5" cy="19" r="1.7" fill="url(#aevTeal)"/>
+      <circle cx="52.5" cy="15.5" r="1.4" fill="url(#aevGold)"/>
+      <path d="M32 1.5 L34.3 6.7 L39.5 9 L34.3 11.3 L32 16.5 L29.7 11.3 L24.5 9 L29.7 6.7 Z" fill="url(#aevPearl)"/>
+      <circle cx="32" cy="9" r="1.6" fill="#C6A15B"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="tickerbar" aria-label="Live Robinhood Chain ticker">
+  <div class="ticker" id="ticker"><span>AUDRA · READING THE TIDE…</span></div>
+</div>
+
+<header>
+  <div class="wrap">
+    <nav class="nav" aria-label="Main">
+      <a class="brand" href="#top" aria-label="Audra Agent home">
+        <svg aria-hidden="true"><use href="#aev-logo"/></svg>
+        <span><b>AUDRA</b><small>AGENT · TIDE INTELLIGENCE</small></span>
+      </a>
+      <div class="navlinks">
+        <a href="#feed">Tide Feed</a><a href="#consult">Consult</a><a href="#currents">Currents</a>
+        <a href="#method">Method</a><a href="#token">$AUDRA</a><a href="#faq">FAQ</a>
+      </div>
+      <button class="btn" id="walletBtn" type="button">Connect Wallet</button>
+      <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
+    </nav>
+    <div class="mobilemenu" id="mobileMenu">
+      <a href="#feed">Tide Feed</a><a href="#consult">Consult Audra</a><a href="#currents">Deep Currents</a>
+      <a href="#method">The Method</a><a href="#token">$AUDRA</a><a href="#faq">FAQ</a>
+      <button class="btn" id="walletBtnM" type="button">Connect Wallet</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <div class="hero">
+    <div class="aurora a1" aria-hidden="true"></div>
+    <div class="aurora a2" aria-hidden="true"></div>
+    <div class="hero-waves" aria-hidden="true">
+      <svg class="wave w3" viewBox="0 0 2880 140" preserveAspectRatio="none"><path d="M0,78 C240,24 480,122 720,78 C960,34 1200,122 1440,78 C1680,34 1920,122 2160,78 C2400,34 2640,122 2880,78 L2880,140 L0,140 Z" fill="rgba(36,81,198,.20)"/></svg>
+      <svg class="wave w2" viewBox="0 0 2880 140" preserveAspectRatio="none"><path d="M0,64 C240,112 480,16 720,64 C960,112 1200,16 1440,64 C1680,112 1920,16 2160,64 C2400,112 2640,16 2880,64 L2880,140 L0,140 Z" fill="rgba(38,166,154,.22)"/></svg>
+      <svg class="wave w1" viewBox="0 0 2880 140" preserveAspectRatio="none"><path d="M0,92 C260,44 520,128 780,92 C1040,56 1300,128 1560,92 C1820,56 2080,128 2340,92 C2560,62 2720,110 2880,92 L2880,140 L0,140 Z" fill="rgba(198,161,91,.16)"/></svg>
+    </div>
+    <div class="wrap hero-wrap">
+      <div class="hero-grid">
+        <div>
+          <span class="pill" id="liveBadge"><span class="pulse"></span><span id="liveBadgeText">CONNECTING · ROBINHOOD CHAIN 4663 · PONS</span></span>
+          <h1>Liquidity has a tide.<br><em class="accent">Audra reads it.</em></h1>
+          <p class="lede">Audra is a quiet AI agent and intelligence layer for Robinhood Chain. It watches every fresh Pons pool, weighs depth, flow and momentum, and returns one calm <b>clarity score</b> — with every reason shown, before the crowd arrives.</p>
+          <div class="cta-row">
+            <a class="btn" href="#feed">View the tide feed</a>
+            <a class="btn ghost" href="#consult">Consult Audra</a>
+          </div>
+          <div class="ca-pill"><span class="ca-lab">$AUDRA · LIVE ON MONTRA · ELYSIUM</span><code>0xcf6890b77774032729f79d747222558d9dc14dc4</code><button class="ca-copy" type="button" data-copy-ca>Copy CA</button></div>
+          <div class="hero-trust"><span>LIVE POOL DATA</span><i></i><span>REFRESH 60S</span><i></i><span>SCORES LABELLED ESTIMATES</span><i></i><span>$AUDRA LIVE ON MONTRA · ELYSIUM</span></div>
+        </div>
+        <div class="orb-wrap" aria-hidden="true">
+          <svg class="orb" viewBox="0 0 400 400">
+            <defs>
+              <radialGradient id="obsidian" cx=".36" cy=".28" r=".98">
+                <stop offset="0" stop-color="#2A3C63"/><stop offset=".42" stop-color="#13203C"/>
+                <stop offset=".78" stop-color="#0A1428"/><stop offset="1" stop-color="#050B18"/>
+              </radialGradient>
+              <radialGradient id="orbGlow" cx=".5" cy=".5" r=".5">
+                <stop offset="0" stop-color="#3EC6B8" stop-opacity=".30"/>
+                <stop offset=".6" stop-color="#C6A15B" stop-opacity=".12"/>
+                <stop offset="1" stop-color="#C6A15B" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <circle cx="200" cy="200" r="196" fill="url(#orbGlow)"/>
+            <g class="spin">
+              <circle cx="200" cy="200" r="188" fill="none" stroke="rgba(198,161,91,.55)" stroke-width="1.2" stroke-dasharray="2 11"/>
+              <circle cx="200" cy="12" r="4.5" fill="url(#aevGold)"/>
+              <circle cx="388" cy="200" r="3" fill="url(#aevTeal)"/>
+              <circle cx="200" cy="388" r="3" fill="url(#aevTeal)"/>
+            </g>
+            <circle cx="200" cy="200" r="164" fill="none" stroke="rgba(143,216,207,.28)" stroke-width="1"/>
+            <circle cx="200" cy="200" r="150" fill="url(#obsidian)" stroke="rgba(198,161,91,.5)" stroke-width="1.4"/>
+            <ellipse cx="200" cy="200" rx="150" ry="52" fill="none" stroke="rgba(198,161,91,.4)" stroke-width="1.2"/>
+            <ellipse cx="200" cy="200" rx="52" ry="150" fill="none" stroke="rgba(143,216,207,.30)" stroke-width="1.1"/>
+            <ellipse cx="200" cy="200" rx="106" ry="150" fill="none" stroke="rgba(255,255,255,.10)" stroke-width="1"/>
+            <ellipse cx="152" cy="112" rx="74" ry="34" transform="rotate(-24 152 112)" fill="rgba(255,255,255,.10)"/>
+            <use href="#aev-logo" x="92" y="86" width="216" height="216"/>
+            <path d="M84 330 Q118 314 152 330 T220 330 T288 330 T356 330" fill="none" stroke="url(#aevTeal)" stroke-width="2" stroke-linecap="round" opacity=".65" transform="translate(-40 6)"/>
+            <path d="M96 348 Q126 334 156 348 T216 348 T276 348 T336 348" fill="none" stroke="url(#aevGold)" stroke-width="1.7" stroke-linecap="round" opacity=".55" transform="translate(-36 4)"/>
+          </svg>
+          <div class="orb-cap">AUDRA · TIDE ATLAS · 4663</div>
+        </div>
+      </div>
+      <div class="stats" id="heroStats">
+        <div class="stat"><div class="k">POOLS TRACKED</div><div class="v" data-stat="pools">—</div><div class="s">Robinhood Chain, live feed</div></div>
+        <div class="stat"><div class="k">24H VOLUME · TRENDING</div><div class="v" data-stat="vol">—</div><div class="s">Across trending pools</div></div>
+        <div class="stat"><div class="k">FRESH PONS LAUNCHES</div><div class="v" data-stat="pons">—</div><div class="s">In the newest pools window</div></div>
+        <div class="stat"><div class="k">LAST SYNC</div><div class="v" data-stat="sync">—</div><div class="s">Auto-refresh every 60s</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TIDE FEED -->
+  <section id="feed">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <div class="sec-label">THE TIDE FEED</div>
+          <h2>Fresh launches, <em class="accent">read calmly.</em></h2>
+          <p class="sec-sub">New Pons pools, scored the moment they surface. The clarity score is a transparent heuristic from real pool data — liquidity depth, trading flow, buyer pressure, age and momentum — never a promise. Every reason is printed.</p>
+        </div>
+        <div class="live-note"><span class="pulse"></span><span id="feedUpdated">Connecting to live pools…</span></div>
+      </div>
+      <div class="feed" id="signalFeed">
+        <div class="skel"></div><div class="skel"></div><div class="skel"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONSULT -->
+  <section class="consult" id="consult">
+    <div class="wrap">
+      <div class="console">
+        <div class="console-bar" aria-hidden="true"><i></i><i></i><i></i><span class="console-title">audra://consult · robinhood 4663</span></div>
+        <div class="sec-label">CONSULT AUDRA</div>
+        <h2>Ask for a <em class="accent">reading.</em></h2>
+        <p class="sec-sub">Paste any Robinhood Chain contract address. Audra pulls its live market, reads the current and returns a research-style score with every step visible.</p>
+        <form class="ask-row" id="askForm">
+          <input id="caInput" type="text" inputmode="text" autocomplete="off" spellcheck="false"
+                 placeholder="Paste contract address · 0x…" aria-label="Token contract address">
+          <button class="btn gold" type="submit" id="askBtn">Run reading →</button>
+        </form>
+        <p class="hint">Works with any token trading on Robinhood Chain (Pons, Uniswap and more). Data: DexScreener live pairs. Scores are heuristic estimates for research — not financial advice.</p>
+        <div class="steps" id="askSteps" aria-live="polite"></div>
+        <div class="result" id="askResult" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CURRENTS -->
+  <section id="currents" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <div class="sec-label">DEEP CURRENTS</div>
+          <h2>Where the water <em class="accent">runs deepest.</em></h2>
+          <p class="sec-sub">Top tokens by 24h volume — where money on Robinhood Chain is actually moving right now, ranked from live trending pools.</p>
+        </div>
+        <div class="live-note"><span class="pulse"></span><span id="topUpdated">Loading…</span></div>
+      </div>
+      <div class="rows" id="topRows">
+        <div class="state" style="border:none"><b>Reading live pools…</b></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- METHOD -->
+  <section id="method" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <div class="sec-label">THE METHOD</div>
+          <h2>No black box. <em class="accent">Three movements.</em></h2>
+          <p class="sec-sub">Every input is on-chain and public, every score explainable in plain words.</p>
+        </div>
+      </div>
+      <div class="how">
+        <article class="how-card reveal">
+          <div class="num">i.</div>
+          <h3>Listen</h3>
+          <p>Audra listens to Robinhood Chain pool creation in real time — every new Pons launch, its starting liquidity, first buyers and first minutes of flow.</p>
+        </article>
+        <article class="how-card reveal">
+          <div class="num">ii.</div>
+          <h3>Weigh</h3>
+          <p>A weighted model blends liquidity depth, volume-to-liquidity ratio, buy pressure, pool age and momentum into one 0–100 clarity score — reasons printed beside it.</p>
+        </article>
+        <article class="how-card reveal">
+          <div class="num">iii.</div>
+          <h3>Reveal</h3>
+          <p>You receive the shortlist, not the noise: fresh launches worth a second look, ranked live, each one click from its chart. The decision stays yours.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOKEN -->
+  <section class="token-sec" id="token">
+    <div class="wrap">
+      <div class="token-grid">
+        <div class="reveal">
+          <span class="pill dark"><span class="pulse"></span> $AUDRA · LIVE ON MONTRA · ELYSIUM</span>
+          <h2 style="margin-top:24px">The key to <em class="accent">deeper water.</em></h2>
+          <p class="sec-sub">$AUDRA unlocks Audra's deeper intelligence layer on Robinhood Chain. The token is live on Montra · Elysium — always verify the contract address below before trading.</p>
+          <ul class="utility">
+            <li><span class="tick">✓</span><span><b>Deep readings</b> — holder concentration, bundle and sniper heuristics on any contract.</span></li>
+            <li><span class="tick">✓</span><span><b>Tide alerts</b> — fresh-launch alerts the second a pool scores above your threshold.</span></li>
+            <li><span class="tick">✓</span><span><b>Watchlists</b> — track wallets and tokens with quiet change detection.</span></li>
+          </ul>
+          <div class="ca-pill"><span class="ca-lab">$AUDRA CA</span><code>0xcf6890b77774032729f79d747222558d9dc14dc4</code><button class="ca-copy" type="button" data-copy-ca>Copy CA</button></div>
+          <div class="warn"><b>Anti-fake warning:</b> $AUDRA is live on Montra · Elysium. The only official contract is the CA above — any other address claiming to be $AUDRA is fake. Verify before you trade.</div>
+        </div>
+        <div class="reveal" aria-hidden="true">
+          <svg class="coin" viewBox="0 0 200 200">
+            <defs>
+              <radialGradient id="coinFace" cx=".36" cy=".28" r=".98">
+                <stop offset="0" stop-color="#24355A"/><stop offset=".5" stop-color="#101D36"/>
+                <stop offset="1" stop-color="#060D1C"/>
+              </radialGradient>
+            </defs>
+            <circle cx="100" cy="100" r="96" fill="none" stroke="rgba(198,161,91,.35)" stroke-width="1" stroke-dasharray="2 8"/>
+            <circle cx="100" cy="100" r="90" fill="url(#coinFace)" stroke="url(#aevGold)" stroke-width="3"/>
+            <line x1="100" y1="13" x2="100" y2="19" stroke="rgba(216,182,120,0.85)" stroke-width="1.8" transform="rotate(0 100 100)"/><line x1="100" y1="13" x2="100" y2="16.5" stroke="rgba(216,182,120,0.45)" stroke-width="1.1" transform="rotate(10 100 100)"/><line x1="100" y1="13" x2="100" y2="16.5" stroke="rgba(216,182,120,0.45)" stroke-width="1.1" transform="rotate(20 100 100)"/><line x1="100" y1="13" x2="100" y2="16.5" stroke="rgba(216,182,120,0.45)" stroke-width="1.1" transform="rotate(30 100 100)"/><line x1="100" y1="13" x2="100" y2="16.5" stroke="rgba(216,182,120,0.45)" stroke-width="1.1" transform="rotate(40 100 100)"/><line x1="100" y1="13" x2="100" y2="19" stroke="rgba(216,182,120,0.85)" stroke-width="1.8" transform="rotate(50 100 100)"/><line x1="100" y1="13" x2="100" y2="16.5" stroke="rgba(216,182,120,0.45)" stroke-width="1.1" transform="rotate(60 100 100)"/><line x1="100" y1="13" x2="100" y2="16.5" stroke="rgba(216,182,120,0.45)" stroke-width="1.1" transform="rotate(70 100 100)"/><line x1="100" y1="13" x2="100" y2="16.5" stroke="rgba(216,182,120,0.45)" stroke-width="1.1" transform="rotate(80 100 100)"/><line x1="100" y1="13" x2="100" y2="16.5" stroke="rgba(216,182,120,0.45)" stroke-width="1.1" transform="rotate(90 100 100)"/><line x1="100" y1="13" x2="100" y2="19" stroke="rgba(216,182,120,0.85)" stroke-width="1.8" transform="rotate(100 100 100)"/><line x1="100" y1="13" x2="100" y2="16.5" stroke="rgba(216,182,120,0.45)" stroke-width="1.1" transform="rotate(110 100 100)"/><line x1="100" y1="13" x2="100" y2="16.5" stroke="rgba(216,182,120,0.45)" stroke-width="1.1" transform="rotate(120 100 100)"/><line x1="100" y1="13" x2="100" y2="16.5" stroke="rgba(216,182,120,0.45)" stroke-width="1.1" transform="rotate(130 100 100)"/><line x1="100" y1="13" x2="100" y2="16.5" stroke="rgba(216,182,120,0.45)" stroke-width="1.1" transform="rotate(140 100 100)"/><line x1="100" y1="13" x2="100" y2="19" stroke="rgba(216,182,120,0.85)" stroke-width="1.8" transform="rotate(150 100 100)"/><line x1="100" y1="13" x2="100" y2="16.5" stroke="rgba(216,182,120,0.45)" stroke-width="1.1" transform="rotate(160 100 100)"/><line x1="100" y1="13" x2="100" y2="16.5" stroke="rgba(216,182,120,0.45)" stroke-width="1.1" transform="rotate(170 100 100)"/><line x1="100" y1="13" x2="100" y2="16.5" stroke="rgba(216,182,120,0.45)" stroke-width="1.1" transform="rotate(180 100 100)"/><line x1="100" y1="13" x2="100" y2="16.5" stroke="rgba(216,182,120,0.45)" stroke-width="1.1" transform="rotate(190 100 100)"/><line x1="100" y1="13" x2="100" y2="19" stroke="rgba(216,182,120,0.85)" stroke-width="1.8" transform="rotate(200 100 100)"/><line x1="100" y1="13" x2="100" y2="16.5" stroke="rgba(216,182,120,0.45)" stroke-width="1.1" transform="rotate(210 100 100)"/><line x1="100" y1="13" x2="100" y2="16.5" stroke="rgba(216,182,120,0.45)" stroke-width="1.1" transform="rotate(220 100 100)"/><line x1="100" y1="13" x2="100" y2="16.5" stroke="rgba(216,182,120,0.45)" stroke-width="1.1" transform="rotate(230 100 100)"/><line x1="100" y1="13" x2="100" y2="16.5" stroke="rgba(216,182,120,0.45)" stroke-width="1.1" transform="rotate(240 100 100)"/><line x1="100" y1="13" x2="100" y2="19" stroke="rgba(216,182,120,0.85)" stroke-width="1.8" transform="rotate(250 100 100)"/><line x1="100" y1="13" x2="100" y2="16.5" stroke="rgba(216,182,120,0.45)" stroke-width="1.1" transform="rotate(260 100 100)"/><line x1="100" y1="13" x2="100" y2="16.5" stroke="rgba(216,182,120,0.45)" stroke-width="1.1" transform="rotate(270 100 100)"/><line x1="100" y1="13" x2="100" y2="16.5" stroke="rgba(216,182,120,0.45)" stroke-width="1.1" transform="rotate(280 100 100)"/><line x1="100" y1="13" x2="100" y2="16.5" stroke="rgba(216,182,120,0.45)" stroke-width="1.1" transform="rotate(290 100 100)"/><line x1="100" y1="13" x2="100" y2="19" stroke="rgba(216,182,120,0.85)" stroke-width="1.8" transform="rotate(300 100 100)"/><line x1="100" y1="13" x2="100" y2="16.5" stroke="rgba(216,182,120,0.45)" stroke-width="1.1" transform="rotate(310 100 100)"/><line x1="100" y1="13" x2="100" y2="16.5" stroke="rgba(216,182,120,0.45)" stroke-width="1.1" transform="rotate(320 100 100)"/><line x1="100" y1="13" x2="100" y2="16.5" stroke="rgba(216,182,120,0.45)" stroke-width="1.1" transform="rotate(330 100 100)"/><line x1="100" y1="13" x2="100" y2="16.5" stroke="rgba(216,182,120,0.45)" stroke-width="1.1" transform="rotate(340 100 100)"/><line x1="100" y1="13" x2="100" y2="19" stroke="rgba(216,182,120,0.85)" stroke-width="1.8" transform="rotate(350 100 100)"/>
+            <circle cx="100" cy="100" r="74" fill="none" stroke="rgba(143,216,207,.35)" stroke-width="1"/>
+            <ellipse cx="72" cy="52" rx="42" ry="18" transform="rotate(-24 72 52)" fill="rgba(255,255,255,.09)"/>
+            <use href="#aev-logo" x="34" y="30" width="132" height="132"/>
+          </svg>
+          <p class="coin-cap">AUDRAAGENT.COM</p>
+          <p class="coin-sub">$AUDRA · LIVE ON MONTRA · ELYSIUM</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <div class="sec-label">QUESTIONS</div>
+          <h2>Answered, <em class="accent">plainly.</em></h2>
+        </div>
+      </div>
+      <div class="faq reveal">
+        <details><summary>What is Audra Agent?</summary><p>Audra is an AI agent and tide-intelligence layer for Robinhood Chain (chain 4663). It monitors Pons launches and live pools, then scores fresh tokens from real on-chain market data so you can read the current before the crowd does.</p></details>
+        <details><summary>How is the clarity score calculated?</summary><p>Transparently. Liquidity depth, 24h volume relative to liquidity, buy-vs-sell pressure, pool age and price momentum each contribute weighted points toward 0–100. The exact reasons behind every score are printed on its card. It is a heuristic estimate for research — not financial advice, and a high score never guarantees anything.</p></details>
+        <details><summary>Where does the live data come from?</summary><p>Pool, price, volume and liquidity data streams from GeckoTerminal's Robinhood network feed; Consult reads live pairs from DexScreener. The page refreshes every 60 seconds and shows an honest unavailable state if a feed cannot be reached — it never invents numbers.</p></details>
+        <details><summary>Is $AUDRA live? What is the contract address?</summary><p>Yes. $AUDRA is live on Montra · Elysium at 0xcf6890b77774032729f79d747222558d9dc14dc4. Any other address claiming to be $AUDRA is a fake — do not buy it.</p></details>
+        <details><summary>Do I need a wallet to use Audra?</summary><p>No. The tide feed, deep currents and Consult are open to everyone. Connecting a wallet simply switches it to Robinhood Chain (4663) so you are ready to explore live pools. $AUDRA itself trades on Montra · Elysium. Audra never asks for signatures, approvals or seed phrases.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <a class="brand" href="#top" aria-label="Audra Agent home">
+        <svg aria-hidden="true"><use href="#aev-logo"/></svg>
+        <span><b>AUDRA</b><small>AGENT · TIDE INTELLIGENCE</small></span>
+      </a>
+      <p>Quiet AI tide intelligence for Robinhood Chain. Live Pons readings and token intel — heuristic scores for research, never financial advice. audraagent.com</p>
+    </div>
+    <div class="foot-links">
+      <a href="#feed">Tide Feed</a><a href="#consult">Consult</a><a href="#token">$AUDRA</a><a href="#faq">FAQ</a>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+"use strict";
+var $=function(s){return document.querySelector(s)};
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function num(v){var n=parseFloat(v);return isFinite(n)?n:0}
+function fmtUsd(v){
+  v=num(v); if(!v) return "$0";
+  var a=Math.abs(v);
+  if(a>=1e9) return "$"+(v/1e9).toFixed(2)+"B";
+  if(a>=1e6) return "$"+(v/1e6).toFixed(2)+"M";
+  if(a>=1e3) return "$"+(v/1e3).toFixed(1)+"K";
+  if(a>=1) return "$"+v.toFixed(2);
+  return "$"+v.toFixed(4);
+}
+function fmtPrice(v){
+  v=num(v); if(!v) return "—";
+  if(v>=1) return "$"+v.toLocaleString("en-US",{maximumFractionDigits:4});
+  if(v>=0.01) return "$"+v.toFixed(4);
+  var s=v.toFixed(10).replace(/0+$/,"");
+  return "$"+s;
+}
+function fmtPct(v){v=num(v);return (v>0?"+":"")+v.toFixed(1)+"%"}
+function ageOf(iso){
+  var t=Date.parse(iso); if(!t) return "—";
+  var m=Math.max(0,Math.round((Date.now()-t)/60000));
+  if(m<60) return m+"m old";
+  if(m<1440) return Math.floor(m/60)+"h "+(m%60)+"m old";
+  return Math.floor(m/1440)+"d old";
+}
+function ageMin(iso){var t=Date.parse(iso);return t?Math.max(0,(Date.now()-t)/60000):99999}
+function toast(msg){
+  var t=$("#toast"); t.textContent=msg; t.classList.add("show");
+  clearTimeout(t._h); t._h=setTimeout(function(){t.classList.remove("show")},3600);
+}
+
+/* ---------- scoring heuristic (transparent) ---------- */
+function scorePool(p){
+  var liq=num(p.reserve), vol=num(p.vol24), chg=num(p.chg24);
+  var buys=p.buys24||0, sells=p.sells24||0, mins=ageMin(p.created);
+  var score=0, reasons=[];
+  var liqPts=liq>0?Math.min(30,Math.max(0,(Math.log10(liq)-1)/5*30)):0;
+  score+=liqPts;
+  reasons.push(liq>=10000?"Deep water for a fresh pool ("+fmtUsd(liq)+" liquidity)":
+               liq>=2000?"Workable depth ("+fmtUsd(liq)+" liquidity)":
+               liq>0?"Shallow liquidity ("+fmtUsd(liq)+") — exits can slip":"No measurable liquidity yet");
+  var ratio=liq>0?vol/liq:0;
+  score+=Math.min(25,ratio*14);
+  reasons.push(vol>0?("24h volume "+fmtUsd(vol)+" ("+ratio.toFixed(2)+"× liquidity)"):"No trades recorded in 24h yet");
+  var tx=buys+sells;
+  if(tx>0){
+    var bp=buys/tx; score+=bp*20;
+    reasons.push(buys+" buys vs "+sells+" sells in 24h ("+Math.round(bp*100)+"% buy pressure)");
+  } else reasons.push("No buy/sell flow to read yet");
+  score+=(mins<30?10:mins<180?8:mins<720?5:mins<2880?3:1);
+  reasons.push("Pool is "+ageOf(p.created)+(mins<180?" — still in the discovery window":""));
+  score+=(chg>60?11:chg>15?15:chg>0?12:chg>-15?8:chg>-40?4:1);
+  reasons.push("24h momentum "+fmtPct(chg)+(chg<-40?" — heavy drawdown, caution":chg>15?" — strong upward current":""));
+  score=Math.round(Math.max(1,Math.min(99,score)));
+  var verdict=score>=72?"Strong current":score>=55?"Worth watching":score>=40?"Early, mixed":"Weak current";
+  return {score:score,verdict:verdict,reasons:reasons};
+}
+function ringSvg(score,size,stroke,dark){
+  var r=(size-stroke)/2, c=2*Math.PI*r, off=c*(1-score/100);
+  var col=score>=55?"#E3C27D":score>=40?"#7FD1C8":"#EF8F86";
+  var track="rgba(245,246,247,.14)";
+  return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 '+size+' '+size+'">'
+    +'<circle cx="'+size/2+'" cy="'+size/2+'" r="'+r+'" fill="none" stroke="'+track+'" stroke-width="'+stroke+'"/>'
+    +'<circle cx="'+size/2+'" cy="'+size/2+'" r="'+r+'" fill="none" stroke="'+col+'" stroke-width="'+stroke+'" stroke-linecap="round" stroke-dasharray="'+c.toFixed(1)+'" stroke-dashoffset="'+off.toFixed(1)+'"/></svg>';
+}
+
+/* ---------- live data ---------- */
+var GT="https://api.geckoterminal.com/api/v2/networks/robinhood/";
+function mapPool(d){
+  var a=d.attributes||{}, rel=d.relationships||{};
+  var name=String(a.name||"—");
+  var sym=name.split("/")[0].trim()||"—";
+  var dex=(rel.dex&&rel.dex.data&&rel.dex.data.id)||"";
+  var baseId=(rel.base_token&&rel.base_token.data&&rel.base_token.data.id)||"";
+  return {
+    sym:sym, pair:name, dex:dex, isPons:/pons/i.test(dex),
+    pool:a.address||"", token:baseId.replace(/^robinhood_/,""),
+    price:num(a.base_token_price_usd), chg24:num(a.price_change_percentage&&a.price_change_percentage.h24),
+    vol24:num(a.volume_usd&&a.volume_usd.h24), reserve:num(a.reserve_in_usd),
+    created:a.pool_created_at||"",
+    buys24:(a.transactions&&a.transactions.h24&&a.transactions.h24.buys)||0,
+    sells24:(a.transactions&&a.transactions.h24&&a.transactions.h24.sells)||0
+  };
+}
+function fetchJson(url){
+  return fetch(url,{headers:{Accept:"application/json"}}).then(function(r){
+    if(!r.ok) throw new Error("HTTP "+r.status);
+    return r.json();
+  });
+}
+var lastGood=null;
+function loadLive(){
+  return Promise.all([
+    fetchJson(GT+"trending_pools?page=1"),
+    fetchJson(GT+"new_pools?page=1"),
+    fetchJson(GT+"new_pools?page=2").catch(function(){return{data:[]}})
+  ]).then(function(res){
+    var trending=(res[0].data||[]).map(mapPool);
+    var fresh=(res[1].data||[]).concat(res[2].data||[]).map(mapPool);
+    lastGood={trending:trending,fresh:fresh,at:new Date()};
+    renderAll();
+  }).catch(function(){
+    if(lastGood){ renderAll(); toast("Live feed hiccup — showing last synced data."); }
+    else renderUnavailable();
+  });
+}
+function renderUnavailable(){
+  $("#signalFeed").innerHTML='<div class="state" style="grid-column:1/-1"><b>Live feed unavailable right now.</b><br>Audra could not reach the Robinhood Chain pool feed. No numbers are shown rather than invented ones — retrying automatically in 60 seconds.</div>';
+  $("#topRows").innerHTML='<div class="state" style="border:none"><b>Live feed unavailable.</b> Retrying automatically.</div>';
+  $("#feedUpdated").textContent="Feed unavailable — retrying…";
+  $("#topUpdated").textContent="Feed unavailable — retrying…";
+  var bt=$("#liveBadgeText"); if(bt)bt.textContent="FEED RETRYING · ROBINHOOD CHAIN 4663 · PONS";
+  $("#ticker").innerHTML="<span>AUDRA · LIVE FEED UNAVAILABLE — RETRYING</span><span>AUDRA · LIVE FEED UNAVAILABLE — RETRYING</span>";
+}
+function renderAll(){
+  var trending=lastGood.trending, fresh=lastGood.fresh;
+  var pons=fresh.filter(function(p){return p.isPons});
+  var bt2=$("#liveBadgeText"); if(bt2)bt2.textContent="LIVE · ROBINHOOD CHAIN 4663 · PONS";
+  var stamp=lastGood.at.toLocaleTimeString([],{hour:"2-digit",minute:"2-digit",second:"2-digit"});
+  var volSum=trending.reduce(function(s,p){return s+p.vol24},0);
+  document.querySelector('[data-stat="pools"]').textContent=(trending.length+fresh.length)+"+";
+  document.querySelector('[data-stat="vol"]').textContent=fmtUsd(volSum);
+  document.querySelector('[data-stat="pons"]').textContent=String(pons.length);
+  document.querySelector('[data-stat="sync"]').textContent=stamp;
+  var items=trending.slice(0,14).map(function(p){
+    return "<span>"+esc(p.sym)+" "+fmtPrice(p.price)+' <span style="color:'+(p.chg24>=0?"#5EC492":"#EF8F86")+'">'+fmtPct(p.chg24)+'</span> <span class="dot">◆</span></span>';
+  }).join("");
+  $("#ticker").innerHTML=items+items;
+  var feed=(pons.length?pons:fresh).slice(0,24).map(function(p){p._s=scorePool(p);return p})
+    .sort(function(a,b){return b._s.score-a._s.score}).slice(0,6);
+  $("#feedUpdated").textContent="Live · synced "+stamp+" · refreshes every 60s";
+  $("#signalFeed").innerHTML=feed.length?feed.map(function(p){
+    var s=p._s;
+    return '<article class="card">'
+      +'<div class="card-top"><div class="avatar">'+esc(p.sym.slice(0,2).toUpperCase())+'</div>'
+      +'<div><h3>'+esc(p.sym)+'</h3><div class="pair">'+esc(p.pair)+' · '+ageOf(p.created)+'</div></div>'
+      +'<span class="badge'+(p.isPons?"":" alt")+'">'+(p.isPons?"PONS":"ROBINHOOD")+'</span></div>'
+      +'<div class="score-row"><div class="ring">'+ringSvg(s.score,64,5,false)+'<b>'+s.score+'</b></div>'
+      +'<div><div class="score-lab">CLARITY SCORE · ESTIMATE</div><div class="verdict">'+esc(s.verdict)+'</div></div></div>'
+      +'<div class="metrics">'
+      +'<div><div class="k">PRICE</div><div class="v">'+fmtPrice(p.price)+'</div></div>'
+      +'<div><div class="k">24H CHANGE</div><div class="v '+(p.chg24>=0?"up":"down")+'">'+fmtPct(p.chg24)+'</div></div>'
+      +'<div><div class="k">LIQUIDITY</div><div class="v">'+fmtUsd(p.reserve)+'</div></div>'
+      +'<div><div class="k">24H VOLUME</div><div class="v">'+fmtUsd(p.vol24)+'</div></div>'
+      +'</div>'
+      +'<ul class="reasons">'+s.reasons.slice(0,4).map(function(r){return "<li>"+esc(r)+"</li>"}).join("")+'</ul>'
+      +'<div class="card-links">'
+      +'<a href="https://dexscreener.com/robinhood/'+encodeURIComponent(p.pool)+'" target="_blank" rel="noopener">DexScreener ↗</a>'
+      +'<a href="https://www.geckoterminal.com/robinhood/pools/'+encodeURIComponent(p.pool)+'" target="_blank" rel="noopener">GeckoTerminal ↗</a>'
+      +'</div></article>';
+  }).join(""):'<div class="state" style="grid-column:1/-1"><b>No fresh Pons launches in the current window.</b><br>Audra keeps listening — new pools appear here automatically.</div>';
+  var seen={}, top=trending.slice().sort(function(a,b){return b.vol24-a.vol24}).filter(function(p){
+    var k=(p.token||p.sym).toLowerCase(); if(seen[k])return false; seen[k]=1; return true;
+  }).slice(0,10);
+  $("#topUpdated").textContent="Live · synced "+stamp;
+  $("#topRows").innerHTML='<div class="row head"><div>#</div><div>TOKEN</div><div>PRICE</div><div class="hide-s">24H</div><div class="hide-m">LIQUIDITY</div><div>24H VOLUME</div><div></div></div>'
+    +top.map(function(p,i){
+      return '<div class="row"><div class="rank">'+(i+1)+'</div>'
+      +'<div class="tok"><span class="mini-av">'+esc(p.sym.slice(0,2).toUpperCase())+'</span><span>'+esc(p.sym)
+      +'<small>'+esc(p.isPons?"Pons":p.dex.replace(/-robinhood$/,""))+' · '+ageOf(p.created)+'</small></span></div>'
+      +'<div class="num">'+fmtPrice(p.price)+'</div>'
+      +'<div class="num hide-s '+(p.chg24>=0?"up":"down")+'">'+fmtPct(p.chg24)+'</div>'
+      +'<div class="num hide-m">'+fmtUsd(p.reserve)+'</div>'
+      +'<div class="num">'+fmtUsd(p.vol24)+'</div>'
+      +'<a class="view" href="https://dexscreener.com/robinhood/'+encodeURIComponent(p.pool)+'" target="_blank" rel="noopener">Chart ↗</a></div>';
+    }).join("");
+}
+loadLive();
+setInterval(loadLive,60000);
+
+/* ---------- Consult Audra ---------- */
+var stepsEl=$("#askSteps"), resultEl=$("#askResult");
+function setSteps(list,doneCount){
+  stepsEl.classList.add("show");
+  stepsEl.innerHTML=list.map(function(t,i){
+    return '<div class="step'+(i<doneCount?" done":"")+'"><span class="n">'+(i<doneCount?"✓":(i+1))+'</span><span>'+esc(t)+'</span></div>';
+  }).join("");
+}
+$("#askForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var addr=$("#caInput").value.trim();
+  resultEl.className="result"; resultEl.innerHTML="";
+  if(!/^0x[0-9a-fA-F]{40}$/.test(addr)){
+    setSteps(["That does not look like a contract address — paste a full 0x… address (42 characters)."],0);
+    return;
+  }
+  var steps=["Locating live pairs for "+addr.slice(0,8)+"…"+addr.slice(-6)+" on Robinhood Chain",
+             "Reading price, liquidity, volume and flow",
+             "Weighing depth, buy pressure, age and momentum",
+             "Compiling the Audra reading"];
+  setSteps(steps,1);
+  $("#askBtn").disabled=true; $("#askBtn").textContent="Reading…";
+  fetchJson("https://api.dexscreener.com/latest/dex/tokens/"+addr).then(function(d){
+    var pairs=(d.pairs||[]).filter(function(p){return p.chainId==="robinhood"});
+    if(!pairs.length){
+      setSteps(steps,1);
+      resultEl.className="result show";
+      resultEl.innerHTML='<div class="state"><b>No Robinhood Chain market found for this address.</b><br>It may be brand new, not yet indexed, or on another chain. Audra only reports what the chain shows — nothing was invented.</div>';
+      return;
+    }
+    pairs.sort(function(a,b){return num(b.liquidity&&b.liquidity.usd)-num(a.liquidity&&a.liquidity.usd)});
+    var p=pairs[0];
+    setSteps(steps,3);
+    var pool={
+      reserve:num(p.liquidity&&p.liquidity.usd), vol24:num(p.volume&&p.volume.h24),
+      chg24:num(p.priceChange&&p.priceChange.h24),
+      buys24:(p.txns&&p.txns.h24&&p.txns.h24.buys)||0,
+      sells24:(p.txns&&p.txns.h24&&p.txns.h24.sells)||0,
+      created:p.pairCreatedAt?new Date(p.pairCreatedAt).toISOString():""
+    };
+    var s=scorePool(pool);
+    setTimeout(function(){
+      setSteps(steps,4);
+      var sym=(p.baseToken&&p.baseToken.symbol)||"TOKEN";
+      var name=(p.baseToken&&p.baseToken.name)||sym;
+      var mc=num(p.marketCap)||num(p.fdv);
+      var url=(typeof p.url==="string"&&p.url.indexOf("https://dexscreener.com/")===0)?p.url:null;
+      resultEl.className="result show";
+      resultEl.innerHTML='<div class="result-grid">'
+        +'<div class="big-ring">'+ringSvg(s.score,128,7,true)+'<b>'+s.score+'</b></div>'
+        +'<div><h3>'+esc(sym)+' <span style="color:var(--gold2);font-family:\'Cormorant Garamond\',serif;font-style:italic;font-size:21px">'+esc(s.verdict)+'</span></h3>'
+        +'<div style="color:#a9b3c6;font-weight:500">'+esc(name)+' · '+esc(p.dexId||"")+' · '+ageOf(pool.created)+' · '+pairs.length+' Robinhood pair'+(pairs.length>1?"s":"")+'</div>'
+        +'<div class="addr">'+esc(addr)+'</div>'
+        +'<div class="metrics">'
+        +'<div><div class="k">PRICE</div><div class="v">'+fmtPrice(p.priceUsd)+'</div></div>'
+        +'<div><div class="k">MARKET CAP</div><div class="v">'+(mc?fmtUsd(mc):"—")+'</div></div>'
+        +'<div><div class="k">LIQUIDITY</div><div class="v">'+fmtUsd(pool.reserve)+'</div></div>'
+        +'<div><div class="k">24H VOLUME</div><div class="v">'+fmtUsd(pool.vol24)+'</div></div>'
+        +'<div><div class="k">24H CHANGE</div><div class="v '+(pool.chg24>=0?"up-l":"down-l")+'">'+fmtPct(pool.chg24)+'</div></div>'
+        +'<div><div class="k">BUYS / SELLS 24H</div><div class="v">'+pool.buys24+' / '+pool.sells24+'</div></div>'
+        +'</div>'
+        +'<ul class="reasons" style="margin-top:14px">'+s.reasons.map(function(r){return "<li>"+esc(r)+"</li>"}).join("")+'</ul>'
+        +(url?'<div class="card-links" style="max-width:280px"><a href="'+esc(url)+'" target="_blank" rel="noopener">Open live chart ↗</a></div>':"")
+        +'<p class="hint">Heuristic estimate from live market data — research only, not financial advice.</p>'
+        +'</div></div>';
+    },450);
+  }).catch(function(){
+    setSteps(steps,1);
+    resultEl.className="result show";
+    resultEl.innerHTML='<div class="state"><b>Reading feed unavailable right now.</b><br>DexScreener could not be reached. Try again in a moment — no score is shown rather than a made-up one.</div>';
+  }).then(function(){
+    $("#askBtn").disabled=false; $("#askBtn").textContent="Run reading →";
+  });
+});
+
+/* ---------- copy CA ---------- */
+document.querySelectorAll("[data-copy-ca]").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    var ca="0xcf6890b77774032729f79d747222558d9dc14dc4";
+    function done(){btn.textContent="Copied ✓";toast("$AUDRA CA copied");setTimeout(function(){btn.textContent="Copy CA"},2200)}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(ca).then(done).catch(function(){fallback()})}
+    else fallback();
+    function fallback(){var t=document.createElement("textarea");t.value=ca;document.body.appendChild(t);t.select();try{document.execCommand("copy");done()}catch(e){toast(ca)}t.remove()}
+  });
+});
+
+/* ---------- wallet (EIP-1193, Robinhood Chain 4663) ---------- */
+function connectWallet(){
+  if(!window.ethereum){ toast("No wallet found in this browser — open Audra in your wallet browser."); return; }
+  window.ethereum.request({method:"eth_requestAccounts"}).then(function(accs){
+    var acc=(accs&&accs[0])||"";
+    return window.ethereum.request({method:"wallet_switchEthereumChain",params:[{chainId:"0x1237"}]})
+      .then(function(){ return acc; })
+      .catch(function(err){
+        if(err&&err.code===4902) toast("Add Robinhood Chain (4663) in your wallet first, then reconnect.");
+        else toast("Connected, but the network switch was declined.");
+        return acc;
+      });
+  }).then(function(acc){
+    if(acc){
+      var label=acc.slice(0,6)+"…"+acc.slice(-4);
+      $("#walletBtn").textContent=label; $("#walletBtnM").textContent=label;
+      toast("Wallet connected on Robinhood Chain · "+label);
+    }
+  }).catch(function(){ toast("Wallet connection cancelled."); });
+}
+$("#walletBtn").addEventListener("click",connectWallet);
+$("#walletBtnM").addEventListener("click",connectWallet);
+
+/* ---------- menu + reveal + header ---------- */
+var burger=$("#burger"), menu=$("#mobileMenu");
+burger.addEventListener("click",function(){
+  var open=menu.classList.toggle("open");
+  burger.setAttribute("aria-expanded",open?"true":"false");
+  burger.textContent=open?"✕":"☰";
+});
+menu.addEventListener("click",function(e){
+  if(e.target.tagName==="A"){menu.classList.remove("open");burger.textContent="☰";burger.setAttribute("aria-expanded","false")}
+});
+if("IntersectionObserver" in window){
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(en){if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target)}});
+  },{threshold:.1});
+  document.querySelectorAll(".reveal").forEach(function(el){io.observe(el)});
+  setTimeout(function(){document.querySelectorAll(".reveal").forEach(function(el){el.classList.add("in")})},2200);
+}else{
+  document.querySelectorAll(".reveal").forEach(function(el){el.classList.add("in")});
+}
+var headerEl=document.querySelector("header");
+window.addEventListener("scroll",function(){
+  headerEl.classList.toggle("scrolled",window.scrollY>24);
+},{passive:true});
+})();
+</script>
+</body>
+</html>
