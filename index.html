@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="description" content="Audra Agent — quiet AI tide intelligence for Robinhood Chain. Live Pons launch readings, token intel and a transparent clarity score. $AUDRA live on Montra · Elysium.">
+<meta name="description" content="Audra Agent — quiet AI tide intelligence for Robinhood Chain. Live Pons launch readings, token intel and a transparent clarity score. $AUDRA coming soon.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23F7E7B8'/%3E%3Cstop offset='.55' stop-color='%23C6A15B'/%3E%3Cstop offset='1' stop-color='%238A6D35'/%3E%3C/linearGradient%3E%3ClinearGradient id='t' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23B8F1E6'/%3E%3Cstop offset='.55' stop-color='%233EC6B8'/%3E%3Cstop offset='1' stop-color='%23177E8C'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='15' fill='%2307101F'/%3E%3Cellipse cx='32' cy='37' rx='27' ry='10' transform='rotate(-16 32 37)' fill='none' stroke='url(%23t)' stroke-width='1.7' stroke-dasharray='3 5' opacity='.8'/%3E%3Cpath d='M32 14 L16 53 L23.5 53 L32 33 Z' fill='url(%23g)'/%3E%3Cpath d='M32 14 L48 53 L40.5 53 L32 33 Z' fill='url(%23t)'/%3E%3Cpath d='M20 43 Q26 37.5 32 43 T44 43' fill='none' stroke='%23FFFFFF' stroke-width='3.4' stroke-linecap='round'/%3E%3Cpath d='M32 2.5 L34.3 7.7 L39.5 10 L34.3 12.3 L32 17.5 L29.7 12.3 L24.5 10 L29.7 7.7 Z' fill='%23F7E7B8'/%3E%3C/svg%3E">
 <title>Audra Agent — AI Tide Intelligence for Robinhood Chain</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -196,9 +196,11 @@ h2 em.accent{font-size:1.12em}
 .row .tok{font-weight:600;display:flex;align-items:center;gap:11px;min-width:0}
 .row .tok span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .row .tok small{display:block;color:var(--faint);font-family:"IBM Plex Mono",monospace;font-size:10px;font-weight:400;margin-top:2px}
-.mini-av{width:34px;height:34px;flex:none;border-radius:50%;display:grid;place-items:center;font-family:Marcellus,serif;font-size:11px;background:var(--ink);color:var(--gold2)}
-.row .num{font-weight:500;font-size:14.5px}
-.row a.view{text-align:center;text-decoration:none;font-weight:600;font-size:13px;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:10px 6px;min-height:40px;display:grid;place-items:center}
+.mini-av{width:34px;height:34px;flex:none;border-radius:50%;display:grid;place-items:center;font-family:Marcellus,serif;font-size:11px;background:var(--ink);color:var(--gold2);position:relative;overflow:hidden}
+.avatar{position:relative;overflow:hidden}
+.avatar img,.mini-av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;background:#101b33}
+.row .num{font-weight:500;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.row a.view{white-space:nowrap;text-align:center;text-decoration:none;font-weight:600;font-size:13px;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:10px 6px;min-height:40px;display:grid;place-items:center}
 .row a.view:hover{border-color:var(--gold);color:var(--gold)}
 
 /* method */
@@ -241,13 +243,6 @@ footer{border-top:1px solid var(--line);padding:52px 0 calc(44px + max(env(safe-
 .foot-links{display:flex;gap:8px;flex-wrap:wrap}
 .foot-links a{text-decoration:none;color:var(--muted);font-weight:500;font-size:14px;padding:12px 16px;border:1px solid var(--line);border-radius:999px;background:var(--paper)}
 .foot-links a:hover{color:var(--gold);border-color:#d8c49a}
-.ca-pill{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:18px;border:1px solid rgba(198,161,91,.45);background:rgba(198,161,91,.09);border-radius:999px;padding:7px 8px 7px 18px;backdrop-filter:blur(12px);max-width:100%}
-.ca-pill .ca-lab{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.22em;color:#d8b678}
-.ca-pill code{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:#f2f5fa;word-break:break-all}
-.ca-copy{min-height:40px;border:1px solid rgba(236,210,155,.7);background:linear-gradient(135deg,#ecd29b,#c6a15b);color:#131a2a;font-weight:700;font-size:13px;border-radius:999px;padding:9px 18px}
-.ca-copy:hover{filter:brightness(1.07)}
-.token-sec .ca-pill{margin-top:26px}
-@media(max-width:720px){.ca-pill{border-radius:20px;padding:14px}.ca-pill code{font-size:11px}}
 .toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,80px);
   background:var(--ink);color:#f7f8fa;border:1px solid var(--gold2);font-weight:500;border-radius:999px;padding:13px 24px;z-index:80;
   transition:transform .3s;max-width:92vw;text-align:center;font-size:14px;box-shadow:0 18px 44px rgba(12,19,34,.3)}
@@ -260,7 +255,7 @@ footer{border-top:1px solid var(--line);padding:52px 0 calc(44px + max(env(safe-
   .how{grid-template-columns:1fr}
   .how-card{padding:28px 0 4px}
   .how-card + .how-card{border-left:none;border-top:1px solid var(--line);padding-left:0}
-  .row{grid-template-columns:34px 1.4fr 1fr 1fr 84px}
+  .row{grid-template-columns:32px minmax(0,1.35fr) minmax(0,.95fr) minmax(0,.8fr) minmax(0,.95fr) 82px;gap:10px}
   .row .hide-m{display:none}
 }
 @media(max-width:720px){
@@ -277,7 +272,14 @@ footer{border-top:1px solid var(--line);padding:52px 0 calc(44px + max(env(safe-
   .console{padding:26px 20px;border-radius:22px}
   .result-grid{grid-template-columns:1fr;justify-items:center;text-align:center;padding:24px 18px}
   .result .metrics{grid-template-columns:1fr 1fr;text-align:left}
-  .row{grid-template-columns:26px 1.35fr 1fr 76px;padding:15px 16px}
+  .row{grid-template-columns:20px minmax(0,1.3fr) minmax(0,.92fr) minmax(0,.82fr) 62px;gap:8px;padding:14px 12px}
+  .row.head{font-size:9px;letter-spacing:.1em;white-space:nowrap}
+  .row .rank{font-size:16px}
+  .row .tok{gap:8px;font-size:14px}
+  .row .tok small{font-size:9px}
+  .mini-av{width:30px;height:30px;font-size:10px}
+  .row .num{font-size:13px}
+  .row a.view{font-size:12.5px;padding:9px 2px;min-height:38px}
   .row .hide-s{display:none}
   .cta-row .btn{flex:1;white-space:nowrap;font-size:14px;padding:13px 14px}
   .pill{font-size:10px}
@@ -522,8 +524,7 @@ footer .brand svg{width:50px;height:50px}
             <a class="btn" href="#feed">View the tide feed</a>
             <a class="btn ghost" href="#consult">Consult Audra</a>
           </div>
-          <div class="ca-pill"><span class="ca-lab">$AUDRA · LIVE ON MONTRA · ELYSIUM</span><code>0xcf6890b77774032729f79d747222558d9dc14dc4</code><button class="ca-copy" type="button" data-copy-ca>Copy CA</button></div>
-          <div class="hero-trust"><span>LIVE POOL DATA</span><i></i><span>REFRESH 60S</span><i></i><span>SCORES LABELLED ESTIMATES</span><i></i><span>$AUDRA LIVE ON MONTRA · ELYSIUM</span></div>
+          <div class="hero-trust"><span>LIVE POOL DATA</span><i></i><span>REFRESH 60S</span><i></i><span>SCORES LABELLED ESTIMATES</span><i></i><span>$AUDRA COMING SOON</span></div>
         </div>
         <div class="orb-wrap" aria-hidden="true">
           <svg class="orb" viewBox="0 0 400 400">
@@ -559,8 +560,8 @@ footer .brand svg{width:50px;height:50px}
         </div>
       </div>
       <div class="stats" id="heroStats">
-        <div class="stat"><div class="k">POOLS TRACKED</div><div class="v" data-stat="pools">—</div><div class="s">Robinhood Chain, live feed</div></div>
-        <div class="stat"><div class="k">24H VOLUME · TRENDING</div><div class="v" data-stat="vol">—</div><div class="s">Across trending pools</div></div>
+        <div class="stat"><div class="k">PONS POOLS TRACKED</div><div class="v" data-stat="pools">—</div><div class="s">Live Pons pools, Robinhood Chain</div></div>
+        <div class="stat"><div class="k">24H VOLUME · TOP PONS</div><div class="v" data-stat="vol">—</div><div class="s">Across the top Pons pools</div></div>
         <div class="stat"><div class="k">FRESH PONS LAUNCHES</div><div class="v" data-stat="pons">—</div><div class="s">In the newest pools window</div></div>
         <div class="stat"><div class="k">LAST SYNC</div><div class="v" data-stat="sync">—</div><div class="s">Auto-refresh every 60s</div></div>
       </div>
@@ -611,7 +612,7 @@ footer .brand svg{width:50px;height:50px}
         <div>
           <div class="sec-label">DEEP CURRENTS</div>
           <h2>Where the water <em class="accent">runs deepest.</em></h2>
-          <p class="sec-sub">Top tokens by 24h volume — where money on Robinhood Chain is actually moving right now, ranked from live trending pools.</p>
+          <p class="sec-sub">Top Pons tokens by 24h volume — live Pons pools on Robinhood Chain only, ranked as the money actually moves.</p>
         </div>
         <div class="live-note"><span class="pulse"></span><span id="topUpdated">Loading…</span></div>
       </div>
@@ -656,16 +657,15 @@ footer .brand svg{width:50px;height:50px}
     <div class="wrap">
       <div class="token-grid">
         <div class="reveal">
-          <span class="pill dark"><span class="pulse"></span> $AUDRA · LIVE ON MONTRA · ELYSIUM</span>
+          <span class="pill dark"><span class="pulse"></span> $AUDRA · COMING SOON</span>
           <h2 style="margin-top:24px">The key to <em class="accent">deeper water.</em></h2>
-          <p class="sec-sub">$AUDRA unlocks Audra's deeper intelligence layer on Robinhood Chain. The token is live on Montra · Elysium — always verify the contract address below before trading.</p>
+          <p class="sec-sub">$AUDRA will unlock Audra's deeper intelligence layer on Robinhood Chain. The token is coming soon — no official $AUDRA has launched yet.</p>
           <ul class="utility">
             <li><span class="tick">✓</span><span><b>Deep readings</b> — holder concentration, bundle and sniper heuristics on any contract.</span></li>
             <li><span class="tick">✓</span><span><b>Tide alerts</b> — fresh-launch alerts the second a pool scores above your threshold.</span></li>
             <li><span class="tick">✓</span><span><b>Watchlists</b> — track wallets and tokens with quiet change detection.</span></li>
           </ul>
-          <div class="ca-pill"><span class="ca-lab">$AUDRA CA</span><code>0xcf6890b77774032729f79d747222558d9dc14dc4</code><button class="ca-copy" type="button" data-copy-ca>Copy CA</button></div>
-          <div class="warn"><b>Anti-fake warning:</b> $AUDRA is live on Montra · Elysium. The only official contract is the CA above — any other address claiming to be $AUDRA is fake. Verify before you trade.</div>
+          <div class="warn"><b>Anti-fake warning:</b> $AUDRA is coming soon and has not launched. Anything claiming to be $AUDRA right now is not official — wait for the announcement on audraagent.com.</div>
         </div>
         <div class="reveal" aria-hidden="true">
           <svg class="coin" viewBox="0 0 200 200">
@@ -683,7 +683,7 @@ footer .brand svg{width:50px;height:50px}
             <use href="#aev-logo" x="34" y="30" width="132" height="132"/>
           </svg>
           <p class="coin-cap">AUDRAAGENT.COM</p>
-          <p class="coin-sub">$AUDRA · LIVE ON MONTRA · ELYSIUM</p>
+          <p class="coin-sub">$AUDRA · COMING SOON</p>
         </div>
       </div>
     </div>
@@ -701,9 +701,9 @@ footer .brand svg{width:50px;height:50px}
       <div class="faq reveal">
         <details><summary>What is Audra Agent?</summary><p>Audra is an AI agent and tide-intelligence layer for Robinhood Chain (chain 4663). It monitors Pons launches and live pools, then scores fresh tokens from real on-chain market data so you can read the current before the crowd does.</p></details>
         <details><summary>How is the clarity score calculated?</summary><p>Transparently. Liquidity depth, 24h volume relative to liquidity, buy-vs-sell pressure, pool age and price momentum each contribute weighted points toward 0–100. The exact reasons behind every score are printed on its card. It is a heuristic estimate for research — not financial advice, and a high score never guarantees anything.</p></details>
-        <details><summary>Where does the live data come from?</summary><p>Pool, price, volume and liquidity data streams from GeckoTerminal's Robinhood network feed; Consult reads live pairs from DexScreener. The page refreshes every 60 seconds and shows an honest unavailable state if a feed cannot be reached — it never invents numbers.</p></details>
-        <details><summary>Is $AUDRA live? What is the contract address?</summary><p>Yes. $AUDRA is live on Montra · Elysium at 0xcf6890b77774032729f79d747222558d9dc14dc4. Any other address claiming to be $AUDRA is a fake — do not buy it.</p></details>
-        <details><summary>Do I need a wallet to use Audra?</summary><p>No. The tide feed, deep currents and Consult are open to everyone. Connecting a wallet simply switches it to Robinhood Chain (4663) so you are ready to explore live pools. $AUDRA itself trades on Montra · Elysium. Audra never asks for signatures, approvals or seed phrases.</p></details>
+        <details><summary>Where does the live data come from?</summary><p>Pool, price, volume and liquidity data streams live from GeckoTerminal's Pons pools on Robinhood Chain, with token logos from GeckoTerminal and DexScreener; Consult reads live pairs from DexScreener. The page refreshes every 60 seconds and shows an honest unavailable state if a feed cannot be reached — it never invents numbers.</p></details>
+        <details><summary>Is $AUDRA live yet?</summary><p>Not yet — $AUDRA is coming soon. No official $AUDRA token has launched, so anything claiming to be $AUDRA right now is not official. The launch will be announced on audraagent.com.</p></details>
+        <details><summary>Do I need a wallet to use Audra?</summary><p>No. The tide feed, deep currents and Consult are open to everyone. Connecting a wallet simply switches it to Robinhood Chain (4663) so you are ready to explore live pools. Audra never asks for signatures, approvals or seed phrases.</p></details>
       </div>
     </div>
   </section>
@@ -745,8 +745,7 @@ function fmtPrice(v){
   v=num(v); if(!v) return "—";
   if(v>=1) return "$"+v.toLocaleString("en-US",{maximumFractionDigits:4});
   if(v>=0.01) return "$"+v.toFixed(4);
-  var s=v.toFixed(10).replace(/0+$/,"");
-  return "$"+s;
+  return "$"+String(parseFloat(v.toPrecision(3)));
 }
 function fmtPct(v){v=num(v);return (v>0?"+":"")+v.toFixed(1)+"%"}
 function ageOf(iso){
@@ -799,15 +798,23 @@ function ringSvg(score,size,stroke,dark){
 
 /* ---------- live data ---------- */
 var GT="https://api.geckoterminal.com/api/v2/networks/robinhood/";
-function mapPool(d){
+/* Pons dexes on Robinhood Chain (GeckoTerminal dex ids) — Deep Currents and
+   the Tide Feed show these pools only, never Uniswap/Ramses/Long etc. */
+var PONS_DEXES=["pons-dot-family","pons-v2","pons-v2-dex","pons-v3"];
+var PONS_LABEL={"pons-dot-family":"Pons","pons-v2":"Pons V2","pons-v2-dex":"Pons V2","pons-v3":"Pons V3"};
+function isPonsDex(id){return PONS_DEXES.indexOf(id)>-1}
+function safeImg(u){return (typeof u==="string"&&u.indexOf("https://")===0)?u:""}
+function mapPool(d,inc){
   var a=d.attributes||{}, rel=d.relationships||{};
   var name=String(a.name||"—");
   var sym=name.split("/")[0].trim()||"—";
   var dex=(rel.dex&&rel.dex.data&&rel.dex.data.id)||"";
   var baseId=(rel.base_token&&rel.base_token.data&&rel.base_token.data.id)||"";
+  var tok=(inc&&inc[baseId])||{};
   return {
-    sym:sym, pair:name, dex:dex, isPons:/pons/i.test(dex),
-    pool:a.address||"", token:baseId.replace(/^robinhood_/,""),
+    sym:(tok.symbol||sym), pair:name, dex:dex, isPons:isPonsDex(dex),
+    pool:a.address||"", token:(tok.address||baseId.replace(/^robinhood_/,"")),
+    img:safeImg(tok.image_url),
     price:num(a.base_token_price_usd), chg24:num(a.price_change_percentage&&a.price_change_percentage.h24),
     vol24:num(a.volume_usd&&a.volume_usd.h24), reserve:num(a.reserve_in_usd),
     created:a.pool_created_at||"",
@@ -815,59 +822,104 @@ function mapPool(d){
     sells24:(a.transactions&&a.transactions.h24&&a.transactions.h24.sells)||0
   };
 }
+function mapPools(res){
+  var inc={};
+  (res.included||[]).forEach(function(i){ if(i.type==="token") inc[i.id]=i.attributes||{}; });
+  return (res.data||[]).map(function(d){return mapPool(d,inc)});
+}
+function avatarHtml(p,cls){
+  var img=p.img?'<img src="'+esc(p.img)+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">':"";
+  return '<span class="'+cls+'">'+esc(p.sym.slice(0,2).toUpperCase())+img+'</span>';
+}
 function fetchJson(url){
   return fetch(url,{headers:{Accept:"application/json"}}).then(function(r){
     if(!r.ok) throw new Error("HTTP "+r.status);
     return r.json();
   });
 }
+/* Fill any missing token logo from DexScreener info.imageUrl (one batch call). */
+function enrichImages(pools){
+  var missing=[], seen={};
+  pools.forEach(function(p){
+    var k=(p.token||"").toLowerCase();
+    if(!p.img&&/^0x[0-9a-f]{40}$/.test(k)&&!seen[k]){seen[k]=1;missing.push(k)}
+  });
+  if(!missing.length) return Promise.resolve();
+  return fetchJson("https://api.dexscreener.com/tokens/v1/robinhood/"+missing.slice(0,30).join(","))
+    .then(function(pairs){
+      var byAddr={};
+      (Array.isArray(pairs)?pairs:[]).forEach(function(pr){
+        var addr=pr.baseToken&&pr.baseToken.address;
+        var url=pr.info&&safeImg(pr.info.imageUrl);
+        if(addr&&url&&!byAddr[addr.toLowerCase()]) byAddr[addr.toLowerCase()]=url;
+      });
+      pools.forEach(function(p){
+        if(!p.img&&byAddr[(p.token||"").toLowerCase()]) p.img=byAddr[p.token.toLowerCase()];
+      });
+    }).catch(function(){/* initials remain as the honest fallback */});
+}
 var lastGood=null;
 function loadLive(){
-  return Promise.all([
-    fetchJson(GT+"trending_pools?page=1"),
-    fetchJson(GT+"new_pools?page=1"),
-    fetchJson(GT+"new_pools?page=2").catch(function(){return{data:[]}})
-  ]).then(function(res){
-    var trending=(res[0].data||[]).map(mapPool);
-    var fresh=(res[1].data||[]).concat(res[2].data||[]).map(mapPool);
-    lastGood={trending:trending,fresh:fresh,at:new Date()};
-    renderAll();
+  var reqs=PONS_DEXES.map(function(dex){
+    return fetchJson(GT+"dexes/"+dex+"/pools?page=1&sort=h24_volume_usd_desc&include=base_token")
+      .then(mapPools).catch(function(){return null});
+  });
+  [1,2].forEach(function(page){
+    reqs.push(fetchJson(GT+"new_pools?page="+page+"&include=base_token")
+      .then(mapPools).catch(function(){return null}));
+  });
+  return Promise.all(reqs).then(function(res){
+    if(res.every(function(r){return r===null})) throw new Error("all feeds down");
+    var topAll=[];
+    res.slice(0,PONS_DEXES.length).forEach(function(list){
+      (list||[]).forEach(function(p){ if(p.isPons) topAll.push(p); });
+    });
+    var fresh=[];
+    res.slice(PONS_DEXES.length).forEach(function(list){
+      (list||[]).forEach(function(p){ if(p.isPons) fresh.push(p); });
+    });
+    var seen={}, top=topAll.slice().sort(function(a,b){return b.vol24-a.vol24}).filter(function(p){
+      var k=(p.token||p.sym).toLowerCase(); if(seen[k])return false; seen[k]=1; return true;
+    });
+    return enrichImages(top.slice(0,10).concat(fresh)).then(function(){
+      lastGood={top:top,poolCount:topAll.length,fresh:fresh,at:new Date()};
+      renderAll();
+    });
   }).catch(function(){
     if(lastGood){ renderAll(); toast("Live feed hiccup — showing last synced data."); }
     else renderUnavailable();
   });
 }
 function renderUnavailable(){
-  $("#signalFeed").innerHTML='<div class="state" style="grid-column:1/-1"><b>Live feed unavailable right now.</b><br>Audra could not reach the Robinhood Chain pool feed. No numbers are shown rather than invented ones — retrying automatically in 60 seconds.</div>';
-  $("#topRows").innerHTML='<div class="state" style="border:none"><b>Live feed unavailable.</b> Retrying automatically.</div>';
+  $("#signalFeed").innerHTML='<div class="state" style="grid-column:1/-1"><b>Live feed unavailable right now.</b><br>Audra could not reach the live Pons pool feed. No numbers are shown rather than invented ones — retrying automatically in 60 seconds.</div>';
+  $("#topRows").innerHTML='<div class="state" style="border:none"><b>Live Pons feed unavailable.</b> Retrying automatically.</div>';
   $("#feedUpdated").textContent="Feed unavailable — retrying…";
   $("#topUpdated").textContent="Feed unavailable — retrying…";
   var bt=$("#liveBadgeText"); if(bt)bt.textContent="FEED RETRYING · ROBINHOOD CHAIN 4663 · PONS";
-  $("#ticker").innerHTML="<span>AUDRA · LIVE FEED UNAVAILABLE — RETRYING</span><span>AUDRA · LIVE FEED UNAVAILABLE — RETRYING</span>";
+  $("#ticker").innerHTML="<span>AUDRA · LIVE PONS FEED UNAVAILABLE — RETRYING</span><span>AUDRA · LIVE PONS FEED UNAVAILABLE — RETRYING</span>";
 }
 function renderAll(){
-  var trending=lastGood.trending, fresh=lastGood.fresh;
-  var pons=fresh.filter(function(p){return p.isPons});
+  var top=lastGood.top, fresh=lastGood.fresh;
   var bt2=$("#liveBadgeText"); if(bt2)bt2.textContent="LIVE · ROBINHOOD CHAIN 4663 · PONS";
   var stamp=lastGood.at.toLocaleTimeString([],{hour:"2-digit",minute:"2-digit",second:"2-digit"});
-  var volSum=trending.reduce(function(s,p){return s+p.vol24},0);
-  document.querySelector('[data-stat="pools"]').textContent=(trending.length+fresh.length)+"+";
+  var volSum=top.slice(0,10).reduce(function(s2,p){return s2+p.vol24},0);
+  document.querySelector('[data-stat="pools"]').textContent=lastGood.poolCount+"+";
   document.querySelector('[data-stat="vol"]').textContent=fmtUsd(volSum);
-  document.querySelector('[data-stat="pons"]').textContent=String(pons.length);
+  document.querySelector('[data-stat="pons"]').textContent=String(fresh.length);
   document.querySelector('[data-stat="sync"]').textContent=stamp;
-  var items=trending.slice(0,14).map(function(p){
+  var items=top.slice(0,14).map(function(p){
     return "<span>"+esc(p.sym)+" "+fmtPrice(p.price)+' <span style="color:'+(p.chg24>=0?"#5EC492":"#EF8F86")+'">'+fmtPct(p.chg24)+'</span> <span class="dot">◆</span></span>';
   }).join("");
-  $("#ticker").innerHTML=items+items;
-  var feed=(pons.length?pons:fresh).slice(0,24).map(function(p){p._s=scorePool(p);return p})
+  $("#ticker").innerHTML=items?(items+items):"<span>AUDRA · READING THE PONS TIDE…</span>";
+  var feed=fresh.slice(0,24).map(function(p){p._s=scorePool(p);return p})
     .sort(function(a,b){return b._s.score-a._s.score}).slice(0,6);
-  $("#feedUpdated").textContent="Live · synced "+stamp+" · refreshes every 60s";
+  $("#feedUpdated").textContent="Live Pons · synced "+stamp+" · refreshes every 60s";
   $("#signalFeed").innerHTML=feed.length?feed.map(function(p){
     var s=p._s;
     return '<article class="card">'
-      +'<div class="card-top"><div class="avatar">'+esc(p.sym.slice(0,2).toUpperCase())+'</div>'
+      +'<div class="card-top">'+avatarHtml(p,"avatar")
       +'<div><h3>'+esc(p.sym)+'</h3><div class="pair">'+esc(p.pair)+' · '+ageOf(p.created)+'</div></div>'
-      +'<span class="badge'+(p.isPons?"":" alt")+'">'+(p.isPons?"PONS":"ROBINHOOD")+'</span></div>'
+      +'<span class="badge">'+esc(PONS_LABEL[p.dex]||"PONS").toUpperCase()+'</span></div>'
       +'<div class="score-row"><div class="ring">'+ringSvg(s.score,64,5,false)+'<b>'+s.score+'</b></div>'
       +'<div><div class="score-lab">CLARITY SCORE · ESTIMATE</div><div class="verdict">'+esc(s.verdict)+'</div></div></div>'
       +'<div class="metrics">'
@@ -881,22 +933,20 @@ function renderAll(){
       +'<a href="https://dexscreener.com/robinhood/'+encodeURIComponent(p.pool)+'" target="_blank" rel="noopener">DexScreener ↗</a>'
       +'<a href="https://www.geckoterminal.com/robinhood/pools/'+encodeURIComponent(p.pool)+'" target="_blank" rel="noopener">GeckoTerminal ↗</a>'
       +'</div></article>';
-  }).join(""):'<div class="state" style="grid-column:1/-1"><b>No fresh Pons launches in the current window.</b><br>Audra keeps listening — new pools appear here automatically.</div>';
-  var seen={}, top=trending.slice().sort(function(a,b){return b.vol24-a.vol24}).filter(function(p){
-    var k=(p.token||p.sym).toLowerCase(); if(seen[k])return false; seen[k]=1; return true;
-  }).slice(0,10);
-  $("#topUpdated").textContent="Live · synced "+stamp;
+  }).join(""):'<div class="state" style="grid-column:1/-1"><b>No fresh Pons launches in the current window.</b><br>Audra keeps listening — new Pons pools appear here automatically.</div>';
+  var top10=top.slice(0,10);
+  $("#topUpdated").textContent="Live Pons · synced "+stamp;
   $("#topRows").innerHTML='<div class="row head"><div>#</div><div>TOKEN</div><div>PRICE</div><div class="hide-s">24H</div><div class="hide-m">LIQUIDITY</div><div>24H VOLUME</div><div></div></div>'
-    +top.map(function(p,i){
+    +(top10.length?top10.map(function(p,i){
       return '<div class="row"><div class="rank">'+(i+1)+'</div>'
-      +'<div class="tok"><span class="mini-av">'+esc(p.sym.slice(0,2).toUpperCase())+'</span><span>'+esc(p.sym)
-      +'<small>'+esc(p.isPons?"Pons":p.dex.replace(/-robinhood$/,""))+' · '+ageOf(p.created)+'</small></span></div>'
+      +'<div class="tok">'+avatarHtml(p,"mini-av")+'<span>'+esc(p.sym)
+      +'<small>'+esc(PONS_LABEL[p.dex]||"Pons")+' · '+ageOf(p.created)+'</small></span></div>'
       +'<div class="num">'+fmtPrice(p.price)+'</div>'
       +'<div class="num hide-s '+(p.chg24>=0?"up":"down")+'">'+fmtPct(p.chg24)+'</div>'
       +'<div class="num hide-m">'+fmtUsd(p.reserve)+'</div>'
       +'<div class="num">'+fmtUsd(p.vol24)+'</div>'
       +'<a class="view" href="https://dexscreener.com/robinhood/'+encodeURIComponent(p.pool)+'" target="_blank" rel="noopener">Chart ↗</a></div>';
-    }).join("");
+    }).join(""):'<div class="state" style="border:none"><b>No live Pons pools returned right now.</b> Retrying automatically.</div>');
 }
 loadLive();
 setInterval(loadLive,60000);
@@ -973,17 +1023,6 @@ $("#askForm").addEventListener("submit",function(e){
     resultEl.innerHTML='<div class="state"><b>Reading feed unavailable right now.</b><br>DexScreener could not be reached. Try again in a moment — no score is shown rather than a made-up one.</div>';
   }).then(function(){
     $("#askBtn").disabled=false; $("#askBtn").textContent="Run reading →";
-  });
-});
-
-/* ---------- copy CA ---------- */
-document.querySelectorAll("[data-copy-ca]").forEach(function(btn){
-  btn.addEventListener("click",function(){
-    var ca="0xcf6890b77774032729f79d747222558d9dc14dc4";
-    function done(){btn.textContent="Copied ✓";toast("$AUDRA CA copied");setTimeout(function(){btn.textContent="Copy CA"},2200)}
-    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(ca).then(done).catch(function(){fallback()})}
-    else fallback();
-    function fallback(){var t=document.createElement("textarea");t.value=ca;document.body.appendChild(t);t.select();try{document.execCommand("copy");done()}catch(e){toast(ca)}t.remove()}
   });
 });
 
