@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="description" content="Audra Agent — quiet AI tide intelligence for Robinhood Chain. Live Pons launch readings, token intel and a transparent clarity score. $AUDRA coming soon.">
+<meta name="description" content="Audra Agent — quiet AI tide intelligence for Robinhood Chain. Live Pons launch readings, token intel and a transparent clarity score. $AUDRA is live on Pons.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23F7E7B8'/%3E%3Cstop offset='.55' stop-color='%23C6A15B'/%3E%3Cstop offset='1' stop-color='%238A6D35'/%3E%3C/linearGradient%3E%3ClinearGradient id='t' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23B8F1E6'/%3E%3Cstop offset='.55' stop-color='%233EC6B8'/%3E%3Cstop offset='1' stop-color='%23177E8C'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='15' fill='%2307101F'/%3E%3Cellipse cx='32' cy='37' rx='27' ry='10' transform='rotate(-16 32 37)' fill='none' stroke='url(%23t)' stroke-width='1.7' stroke-dasharray='3 5' opacity='.8'/%3E%3Cpath d='M32 14 L16 53 L23.5 53 L32 33 Z' fill='url(%23g)'/%3E%3Cpath d='M32 14 L48 53 L40.5 53 L32 33 Z' fill='url(%23t)'/%3E%3Cpath d='M20 43 Q26 37.5 32 43 T44 43' fill='none' stroke='%23FFFFFF' stroke-width='3.4' stroke-linecap='round'/%3E%3Cpath d='M32 2.5 L34.3 7.7 L39.5 10 L34.3 12.3 L32 17.5 L29.7 12.3 L24.5 10 L29.7 7.7 Z' fill='%23F7E7B8'/%3E%3C/svg%3E">
 <title>Audra Agent — AI Tide Intelligence for Robinhood Chain</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -227,6 +227,20 @@ h2 em.accent{font-size:1.12em}
 .utility .tick{color:var(--gold2);flex:none}
 .warn{border:1px solid rgba(239,143,134,.4);background:rgba(180,35,24,.12);border-radius:16px;padding:17px 19px;color:#f3c6c1;line-height:1.7;font-size:14.5px;margin-top:26px}
 .warn b{color:#fff}
+.ca-pill{display:inline-flex;align-items:center;gap:10px;max-width:100%;margin-top:22px;cursor:pointer;
+  border:1px solid rgba(198,161,91,.55);background:rgba(198,161,91,.08);color:#f2e3bb;border-radius:999px;
+  padding:11px 18px;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.04em;text-align:left;
+  transition:border-color .2s,background .2s,transform .15s}
+.ca-pill:hover{border-color:rgba(236,210,155,.9);background:rgba(198,161,91,.16)}
+.ca-pill:active{transform:scale(.98)}
+.ca-pill .ca-live{color:#8fd8cf;letter-spacing:.12em;flex:none}
+.ca-pill code{font-family:inherit;color:#fff;word-break:break-all}
+.ca-pill .ca-short{display:none}
+.ca-pill .ca-copy{flex:none;color:#0a1428;background:linear-gradient(135deg,#ecd29b,#c6a15b);
+  border-radius:999px;padding:5px 12px;font-weight:700;letter-spacing:.06em}
+.token-sec .ca-pill{margin-top:26px}
+@media(max-width:640px){.ca-pill{font-size:11px;padding:10px 14px;gap:8px}
+  .ca-pill code{display:none}.ca-pill .ca-short{display:inline;color:#fff}}
 
 /* faq + footer */
 .faq{max-width:820px}
@@ -524,7 +538,8 @@ footer .brand svg{width:50px;height:50px}
             <a class="btn" href="#feed">View the tide feed</a>
             <a class="btn ghost" href="#consult">Consult Audra</a>
           </div>
-          <div class="hero-trust"><span>LIVE POOL DATA</span><i></i><span>REFRESH 60S</span><i></i><span>SCORES LABELLED ESTIMATES</span><i></i><span>$AUDRA COMING SOON</span></div>
+          <button type="button" class="ca-pill" data-copy="0xdb33c7bbd2393d70a90dcbc980b358543ec55116" aria-label="Copy $AUDRA contract address"><span class="pulse"></span><span class="ca-live">$AUDRA LIVE</span><code>0xdb33c7bbd2393d70a90dcbc980b358543ec55116</code><span class="ca-short">0xdb33…5116</span><span class="ca-copy">Copy CA</span></button>
+          <div class="hero-trust"><span>LIVE POOL DATA</span><i></i><span>REFRESH 60S</span><i></i><span>SCORES LABELLED ESTIMATES</span><i></i><span>$AUDRA LIVE ON PONS</span></div>
         </div>
         <div class="orb-wrap" aria-hidden="true">
           <svg class="orb" viewBox="0 0 400 400">
@@ -657,15 +672,16 @@ footer .brand svg{width:50px;height:50px}
     <div class="wrap">
       <div class="token-grid">
         <div class="reveal">
-          <span class="pill dark"><span class="pulse"></span> $AUDRA · COMING SOON</span>
+          <span class="pill dark"><span class="pulse"></span> $AUDRA · LIVE ON PONS</span>
           <h2 style="margin-top:24px">The key to <em class="accent">deeper water.</em></h2>
-          <p class="sec-sub">$AUDRA will unlock Audra's deeper intelligence layer on Robinhood Chain. The token is coming soon — no official $AUDRA has launched yet.</p>
+          <p class="sec-sub">$AUDRA is live on Pons and unlocks Audra's deeper intelligence layer on Robinhood Chain.</p>
+          <button type="button" class="ca-pill" data-copy="0xdb33c7bbd2393d70a90dcbc980b358543ec55116" aria-label="Copy $AUDRA contract address"><span class="pulse"></span><span class="ca-live">$AUDRA LIVE</span><code>0xdb33c7bbd2393d70a90dcbc980b358543ec55116</code><span class="ca-short">0xdb33…5116</span><span class="ca-copy">Copy CA</span></button>
           <ul class="utility">
             <li><span class="tick">✓</span><span><b>Deep readings</b> — holder concentration, bundle and sniper heuristics on any contract.</span></li>
             <li><span class="tick">✓</span><span><b>Tide alerts</b> — fresh-launch alerts the second a pool scores above your threshold.</span></li>
             <li><span class="tick">✓</span><span><b>Watchlists</b> — track wallets and tokens with quiet change detection.</span></li>
           </ul>
-          <div class="warn"><b>Anti-fake warning:</b> $AUDRA is coming soon and has not launched. Anything claiming to be $AUDRA right now is not official — wait for the announcement on audraagent.com.</div>
+          <div class="warn"><b>Anti-fake warning:</b> always verify the contract before you trade. The official $AUDRA CA is 0xdb33c7bbd2393d70a90dcbc980b358543ec55116 — anything else claiming to be $AUDRA is not official.</div>
         </div>
         <div class="reveal" aria-hidden="true">
           <svg class="coin" viewBox="0 0 200 200">
@@ -683,7 +699,7 @@ footer .brand svg{width:50px;height:50px}
             <use href="#aev-logo" x="34" y="30" width="132" height="132"/>
           </svg>
           <p class="coin-cap">AUDRAAGENT.COM</p>
-          <p class="coin-sub">$AUDRA · COMING SOON</p>
+          <p class="coin-sub">$AUDRA · LIVE ON PONS</p>
         </div>
       </div>
     </div>
@@ -702,7 +718,7 @@ footer .brand svg{width:50px;height:50px}
         <details><summary>What is Audra Agent?</summary><p>Audra is an AI agent and tide-intelligence layer for Robinhood Chain (chain 4663). It monitors Pons launches and live pools, then scores fresh tokens from real on-chain market data so you can read the current before the crowd does.</p></details>
         <details><summary>How is the clarity score calculated?</summary><p>Transparently. Liquidity depth, 24h volume relative to liquidity, buy-vs-sell pressure, pool age and price momentum each contribute weighted points toward 0–100. The exact reasons behind every score are printed on its card. It is a heuristic estimate for research — not financial advice, and a high score never guarantees anything.</p></details>
         <details><summary>Where does the live data come from?</summary><p>Pool, price, volume and liquidity data streams live from GeckoTerminal's Pons pools on Robinhood Chain, with token logos from GeckoTerminal and DexScreener; Consult reads live pairs from DexScreener. The page refreshes every 60 seconds and shows an honest unavailable state if a feed cannot be reached — it never invents numbers.</p></details>
-        <details><summary>Is $AUDRA live yet?</summary><p>Not yet — $AUDRA is coming soon. No official $AUDRA token has launched, so anything claiming to be $AUDRA right now is not official. The launch will be announced on audraagent.com.</p></details>
+        <details><summary>Is $AUDRA live yet?</summary><p>Yes — $AUDRA is live on Pons. The official contract address is 0xdb33c7bbd2393d70a90dcbc980b358543ec55116. Always verify the CA before trading; anything else claiming to be $AUDRA is not official.</p></details>
         <details><summary>Do I need a wallet to use Audra?</summary><p>No. The tide feed, deep currents and Consult are open to everyone. Connecting a wallet simply switches it to Robinhood Chain (4663) so you are ready to explore live pools. Audra never asks for signatures, approvals or seed phrases.</p></details>
       </div>
     </div>
@@ -1048,6 +1064,27 @@ function connectWallet(){
 }
 $("#walletBtn").addEventListener("click",connectWallet);
 $("#walletBtnM").addEventListener("click",connectWallet);
+
+/* ---------- copy CA ---------- */
+document.querySelectorAll("[data-copy]").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    var ca=btn.getAttribute("data-copy");
+    var label=btn.querySelector(".ca-copy");
+    function done(){
+      if(label){label.textContent="Copied \u2713";setTimeout(function(){label.textContent="Copy CA"},2200)}
+      toast("$AUDRA CA copied");
+    }
+    function fallback(){
+      var ta=document.createElement("textarea");ta.value=ca;
+      ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);
+      ta.select();try{document.execCommand("copy");done()}catch(e){toast(ca)}
+      document.body.removeChild(ta);
+    }
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(ca).then(done).catch(fallback);
+    }else fallback();
+  });
+});
 
 /* ---------- menu + reveal + header ---------- */
 var burger=$("#burger"), menu=$("#mobileMenu");
